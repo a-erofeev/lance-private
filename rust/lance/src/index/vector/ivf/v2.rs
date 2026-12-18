@@ -1693,6 +1693,16 @@ pub struct PartitionEntry<S: IvfSubIndex, Q: Quantization> {
 
 impl<S: IvfSubIndex, Q: Quantization> PartitionEntry<S, Q> {
     pub(super) fn new(index: S, storage: Q::Storage) -> Self {
+        #[cfg(feature = "hnsw-avx512-bench")]
+        let storage = if S::name() == HNSW::name()
+            && Q::quantization_type() == QuantizationType::Flat
+            && lance_linalg::distance::l2::hnsw_bench::enabled()
+        {
+            // FlatFloatStorage applies this policy only to float32 L2 calculators.
+            storage.with_f32_l2(lance_linalg::distance::l2::F32L2Kernel::FourAccumulators)
+        } else {
+            storage
+        };
         let storage = if S::name() == HNSW::name() {
             storage.for_graph_search()
         } else {

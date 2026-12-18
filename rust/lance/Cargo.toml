@@ -164,6 +164,7 @@ name = "memory_components"
 required-features = ["metrics"]
 
 [features]
+hnsw-avx512-bench = ["lance-linalg/hnsw-avx512-bench"]
 default = ["aws", "azure", "gcp", "oss", "huggingface", "tencent", "tos", "goosefs", "geo"]
 backtrace = ["lance-core/backtrace"]
 fp16kernels = ["lance-linalg/fp16kernels"]
@@ -192,6 +193,10 @@ update-join-bench = []
 # Compile the RocksDB comparison arm of the (disabled) mem_wal_kv_point_lookup
 # bench. Commented out so it stays out of CI's all-features build.
 # bench-rocksdb = ["dep:rocksdb"]
+
+[[bin]]
+name = "hnsw-avx512-bench"
+required-features = ["hnsw-avx512-bench"]
 
 [[bin]]
 name = "lq"

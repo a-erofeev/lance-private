@@ -20,6 +20,10 @@ use crate::distance::{
     assert_equal_lengths,
 };
 
+/// Process-local controls for the isolated IVF_HNSW_FLAT experiment.
+#[cfg(feature = "hnsw-avx512-bench")]
+pub mod hnsw_bench;
+
 /// Calculate the L2 distance between two vectors.
 ///
 pub trait L2: Num {
@@ -101,6 +105,12 @@ pub enum F32L2Kernel {
 impl F32L2Kernel {
     /// Score one pair of equal-length vectors.
     pub fn pair(self) -> super::DistanceFunc<f32> {
+        #[cfg(feature = "hnsw-avx512-bench")]
+        if self == Self::FourAccumulators
+            && let Some(dispatch) = hnsw_bench::configured()
+        {
+            return dispatch.pair;
+        }
         match self {
             Self::Standard => f32::l2,
             Self::FourAccumulators => |x, y| {
@@ -112,6 +122,12 @@ impl F32L2Kernel {
 
     /// Score selected rows using exactly the same reduction as `pair`.
     pub fn pair_batch(self) -> fn(&[f32], &[f32], usize, &mut [f32]) {
+        #[cfg(feature = "hnsw-avx512-bench")]
+        if self == Self::FourAccumulators
+            && let Some(dispatch) = hnsw_bench::configured()
+        {
+            return dispatch.batch;
+        }
         match self {
             Self::Standard => f32::l2_pair_batch_into,
             Self::FourAccumulators => |x, batch, dimension, output| {
@@ -1457,6 +1473,40 @@ mod x86 {
                 .sum();
 
             _mm512_reduce_add_ps(acc) + tail
+        }
+    }
+
+    #[cfg(feature = "hnsw-avx512-bench")]
+    lance_core::target_kernel! {
+        #[target_features("avx512f")]
+        #[candidate(pub(super) L2_F32_AVX512_4ACC: PairKernel)]
+        #[inline]
+        fn l2_f32_avx512_4acc(x: &[f32], y: &[f32]) -> f32 {
+            let dim = x.len().min(y.len());
+            if dim < 64 {
+                return l2_f32_avx512(x, y);
+            }
+            let accumulate = |acc, a: &[f32; 16], b: &[f32; 16]| {
+                // SAFETY: Each array contains 16 floats and loadu accepts any alignment.
+                let delta = unsafe { _mm512_sub_ps(_mm512_loadu_ps(a.as_ptr()), _mm512_loadu_ps(b.as_ptr())) };
+                _mm512_fmadd_ps(delta, delta, acc)
+            };
+            let (x, xt) = x[..dim].as_chunks::<16>();
+            let (y, yt) = y[..dim].as_chunks::<16>();
+            let (x, xr) = x.as_chunks::<4>();
+            let (y, yr) = y.as_chunks::<4>();
+            let mut sums = [_mm512_setzero_ps(); 4];
+            for (a, b) in x.iter().zip(y) {
+                for i in 0..4 {
+                    sums[i] = accumulate(sums[i], &a[i], &b[i]);
+                }
+            }
+            let mut sum = _mm512_add_ps(_mm512_add_ps(sums[0], sums[1]), _mm512_add_ps(sums[2], sums[3]));
+            for (a, b) in xr.iter().zip(yr) {
+                sum = accumulate(sum, a, b);
+            }
+            let tail: f32 = xt.iter().zip(yt).map(|(&a, &b)| (a-b)*(a-b)).sum();
+            _mm512_reduce_add_ps(sum) + tail
         }
     }
 
