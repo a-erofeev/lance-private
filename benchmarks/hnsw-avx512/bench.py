@@ -11,13 +11,13 @@ from itertools import product
 from pathlib import Path
 
 from common import (
-    ARMS,
-    BUILDS,
+    REPEATS,
     DATA,
     HERE,
     digest,
     matrix,
-    native,
+    index_plan,
+    worker,
     read,
     save,
     workspace_lock,
@@ -37,28 +37,15 @@ def clone_data(corpus, target):
     shutil.copytree(src, target, copy_function=copy)
 
 
-def worker(work, args, threads, kernel, control, trace, log):
-    arm = "native-control" if control else kernel
-    with log.open("ab") as stderr:
-        out = native(work, [arm, "trace" if trace else "timed", *args], threads, stderr)
-    if out["arm"] != arm or out["trace"] != trace:
-        raise ValueError(f"Worker arm mismatch for {args[0]}")
-    if (
-        not control
-        and out["kernel"]
-        != {"baseline": "l2_f32_avx512", "avx512-4acc": "l2_f32_avx512_4acc"}[kernel]
-    ):
-        raise ValueError(f"Unexpected active kernel {out['kernel']}")
-    if trace != (out["calls"] > 0):
-        raise ValueError(f"Unexpected traced pair count for {args[0]}: {out['calls']}")
-    return out
-
-
-def trace_dispatch(work, run, cfg, threads):
+def trace_dispatch(work, run, cfg, threads, searches):
+    arms = sorted(
+        {REPEATS.get(b, b) for b in searches}
+        | {k for order in searches.values() for k in order}
+    )
     results = {}
     for dataset, (dim, _) in DATA.items():
         corpus = work / "data/smoke" / dataset
-        for arm in ARMS:
+        for arm in arms:
             with tempfile.TemporaryDirectory(dir=run, prefix=".trace-") as tmp:
                 target = Path(tmp) / "index.lance"
                 clone_data(corpus, target)
@@ -93,13 +80,23 @@ def trace_dispatch(work, run, cfg, threads):
 
 
 def measure_build(
-    work, run, dest, dataset, parts, replica, build, build_pos, cfg, threads
+    work,
+    run,
+    dest,
+    dataset,
+    parts,
+    replica,
+    build,
+    build_pos,
+    cfg,
+    threads,
+    search_arms,
 ):
     dest.parent.mkdir(parents=True, exist_ok=True)
     spec = cfg["matrix"]
     dim = DATA[dataset][0]
     corpus = work / "data" / cfg["mode"] / dataset
-    arm = "baseline" if build == "baseline-repeat" else build
+    arm = REPEATS.get(build, build)
     # A completed arm contains the build and every query on that exact UUID.
     # After an interruption only the unpublished arm is restarted.
     stage = dest.parent / ("." + dest.name + ".pending")
@@ -125,9 +122,8 @@ def measure_build(
     for idx, (p, k, c) in enumerate(
         product(spec["probes"], spec["k"], spec["concurrency"])
     ):
-        order = ARMS if (replica + build_pos + idx) % 2 == 0 else ARMS[::-1]
-        if build == "baseline-repeat":
-            order = ("baseline",)
+        offset = (replica + build_pos + idx) % len(search_arms)
+        order = search_arms[offset:] + search_arms[:offset]
         for pos, search in enumerate(order):
             res = run_op(["query", target, corpus, dim, uuid, k, p, c], search)
             save(stage / f"p{p}-k{k}-c{c}-{search}.json.gz", dict(**res, position=pos))
@@ -138,6 +134,8 @@ def measure_build(
 def benchmark(args):
     work = args.work_dir.resolve()
     smoke = args.mode == "smoke"
+    tune = args.tune or bool(args.resume and args.resume.startswith("tune-"))
+    prefix_mode = ("tune-" if tune else "") + args.mode
     if args.native_control and not smoke:
         raise ValueError("Native A/A control is only available in smoke mode")
     cpus = cpu_list(os.sched_getaffinity(0))
@@ -152,7 +150,7 @@ def benchmark(args):
         ):
             raise ValueError("Full measurements require run-isolated.sh")
     if not args.native_control:
-        check_isa(cpus)
+        check_isa(cpus, ("avx512f", "avx2", "fma") if tune else ("avx512f",))
     build_info = read(work / "bin/build.json")
     if digest(work / "bin/driver") != build_info["driver_sha256"]:
         raise ValueError("Driver differs from build receipt")
@@ -194,11 +192,16 @@ def benchmark(args):
         reserved=os.environ.get("BENCH_RESERVED"),
         numa_node=os.environ.get("BENCH_NODE"),
     )
+    if tune:
+        from tuning import micro_spec
+
+        cfg["micro"] = micro_spec(min(cpu_set(cpus)), smoke)
+        cfg["scripts"]["tuning.py"] = digest(HERE / "tuning.py")
     runs = work / "runs"
     runs.mkdir(exist_ok=True)
     if args.resume:
         if not re.fullmatch(
-            args.mode + r"-[0-9]{8}T[0-9]{6}Z-[a-zA-Z0-9_]+", args.resume
+            prefix_mode + r"-[0-9]{8}T[0-9]{6}Z-[a-zA-Z0-9_]+", args.resume
         ):
             raise ValueError("Use the printed run directory name for resume")
         run = runs / args.resume
@@ -207,7 +210,7 @@ def benchmark(args):
                 "CPU, driver, source data or matrix differs from the original run"
             )
     else:
-        prefix = time.strftime(args.mode + "-%Y%m%dT%H%M%SZ-", time.gmtime())
+        prefix = time.strftime(prefix_mode + "-%Y%m%dT%H%M%SZ-", time.gmtime())
         run = Path(tempfile.mkdtemp(prefix=prefix, dir=runs))
         save(run / "config.json", cfg)
         save(run / "host-start.json", machine)
@@ -231,11 +234,37 @@ def benchmark(args):
     save(run / "invocations" / (invocation + "-start.json"), machine)
     save(run / "status.json", {"state": "running", "invocation": invocation})
     try:
+        finalists = None
+        if tune:
+            from tuning import micro_evidence, run_micro
+
+            run_micro(work, run, cfg)
+            decision, _ = micro_evidence(run, cfg)
+            selected = run / "selection.json"
+            if selected.exists() and read(selected) != decision:
+                raise ValueError("Microbenchmark decision differs on resume")
+            save(selected, decision)
+            finalists = decision["finalists"]
+            print(
+                "AVX-512 counts by scope:",
+                {scope: v["selected_count"] for scope, v in decision["scopes"].items()},
+                flush=True,
+            )
+            print(
+                "AVX-512 index finalists:",
+                finalists or "keep four; skip AVX-512 rebuilds",
+                flush=True,
+            )
+        searches, _ = index_plan(finalists)
+        builds = tuple(searches)
         if not (run / "dispatch.json").exists():
-            trace_dispatch(work, run, cfg, threads)
+            trace_dispatch(work, run, cfg, threads, searches)
         for ds, parts, r in product(DATA, specs["parts"], range(specs["rounds"])):
-            # Each independent build occupies every execution position over three rounds.
-            order = BUILDS[r % 3 :] + BUILDS[: r % 3]
+            offset = r * len(builds) // specs["rounds"]
+            order = builds[offset:] + builds[:offset]
+            # In the tuning matrix every pair of build variants runs in both orders.
+            if tune and r == 1:
+                order = builds[::-1]
             for pos, build in enumerate(order):
                 dest = run / f"{ds}-p{parts}" / f"r{r}" / build
                 if dest.is_dir():
@@ -244,7 +273,19 @@ def benchmark(args):
                     f"{ds} P={parts} round {r + 1}/{specs['rounds']} {build}",
                     flush=True,
                 )
-                measure_build(work, run, dest, ds, parts, r, build, pos, cfg, threads)
+                measure_build(
+                    work,
+                    run,
+                    dest,
+                    ds,
+                    parts,
+                    r,
+                    build,
+                    pos,
+                    cfg,
+                    threads,
+                    searches[build],
+                )
         end = snapshot(cpus, work)
         save(run / "host-end.json", end)
         save(run / "invocations" / (invocation + "-end.json"), end)
@@ -267,6 +308,11 @@ def main():
     )
     parser.add_argument("--work-dir", type=Path, default=HERE / "work")
     parser.add_argument("--resume")
+    parser.add_argument(
+        "--tune",
+        action="store_true",
+        help="screen accumulators, then benchmark forced AVX2 and selected AVX-512 builds",
+    )
     args = parser.parse_args()
     with workspace_lock(args.work_dir):
         benchmark(args)

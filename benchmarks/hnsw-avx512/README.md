@@ -2,6 +2,44 @@
 
 This experiment compares Lance's existing AVX-512F float32 squared-L2 kernel (`baseline`) with a kernel that accumulates four independent 512-bit FMA chains (`avx512-4acc`). Each iteration of the candidate covers 64 coordinates. Vectors shorter than 64 coordinates use the upstream AVX-512 kernel. The branch starts at Lance commit `445528f7a`, which includes the merged AVX2 HNSW build optimization. The server builds one executable and selects the arm once in each worker process.
 
+## Same-host accumulator and AVX2 experiment
+
+On the server, update the existing checkout and rebuild the driver using the **same workspace as the first run**. If the previous commands used the default workspace, run the following from the repository root.
+
+```bash
+git pull --ff-only
+bench=benchmarks/hnsw-avx512
+"$bench/build.sh"
+sudo "$bench/run-isolated.sh" --tune
+```
+
+For a custom workspace, run `"$bench/build.sh" "$work"` followed by `sudo "$bench/run-isolated.sh" --tune --work-dir "$work"`. If the first run used an explicit `--cores N`, use the same count here. The launcher verifies and reuses the prepared SIFT1M/GIST1M corpora and references. If the corpora were removed, run `prepare.py` as described below first. The previous run’s evidence stays in its own directory. To resume, pass `--resume tune-full-YYYYMMDDTHHMMSSZ-XXXXXXXX` and the same workspace to the launcher. Each completed microbenchmark block and each completed index with all its queries are retained. The launcher prints the selection before it starts the full builds.
+
+### Stage 1. Measure the pairwise kernels
+
+One physical worker is pinned throughout this stage. All variants get identical synthetic float32 coordinates, row order and cache-line offsets within each block. A hot measurement reuses one query and four rows. A random measurement walks a seeded permutation of all rows in a corpus of at least 128 MiB and at least twice the largest data/unified cache visible to the worker. Allocation, generation, warm-up and output are outside the timer. Index measurements use the full isolated CPU set.
+
+| Setting | Full run |
+|---|---|
+| Dimensions | 128, 960, 1024 |
+| AVX-512 sweep | 1, 2, 4 and 8 independent accumulators at the same source unroll of eight 16-float blocks (`a1u8` through `a8u8`) |
+| Controls | Stock AVX-512, the previous `avx512-4acc` kernel, an independent repeat of `a4u8`, forced stock AVX/FMA and forced AVX2/FMA `a4u4` |
+| Repetitions | Nine paired rounds for screening, nine fresh rounds for confirmation. Each of the nine arms takes each execution position once per phase and setting. Over both phases each ordered pair of distinct arms occurs twice as immediate neighbors. Total 972 timed measurements |
+
+Each kernel first passes the numerical and pair/batch checks. Screening ranks the four counts by the median of per-round speedups against `a4u8`. Within a round the score is the geometric mean across the two access patterns. The overall score gives equal weight to all six dimension/access combinations. A separate score is also computed for each dimension to retain a gain specific to short or long vectors.
+
+A different count advances if its median beats **both** `a4u8` and the previous `avx512-4acc` in both phases. Each phase uses the larger of a 2% margin and the median multiplicative A/A deviation for repeated `a4u8`. The candidate must beat both controls in at least seven of the nine confirmation rounds and finish within that phase’s margin of the fastest confirmation count. An inconclusive comparison retains the previous four-accumulator kernel. `selection.json` lists the observed winners, margins, scores and reason for every decision.
+
+### Stage 2. Build and query real indexes
+
+Both corpora use 1,024/2,048 partitions and three rounds, with the same HNSW parameters, held-out queries, probe counts, parallelism and recall@10/100 protocol as the first experiment.
+
+- **Always** build with the forced 256-bit stock pair kernel (`avx2-baseline`), forced `avx2-a4u4` and an independent `avx2-repeat`. Search both primary index UUIDs with stock AVX-512 and with both 256-bit kernels. This tests each build with a common search kernel and compares search kernels on an identical graph. The selected ISA applies to the operation-scoped pairwise float32 L2 calls. Centroid routing and other Lance code keep native server dispatch.
+- **If a different count advances** overall or at any dimension, build each distinct finalist on both real corpora. Include fresh stock AVX-512, previous `avx512-4acc` and a stock AVX-512 repeat in the same rounds. Search every index with stock AVX-512 to compare the builds. On the exact same stock-built graph, time stock, previous four and every finalist to compare search latency, throughput and returned neighbors. Also search each candidate-built graph with its own kernel. A finalist from the 1024-dimensional microbenchmark is validated end to end on the available 128- and 960-dimensional corpora.
+- **If four is retained everywhere**, the timed index stage runs just the three AVX2 builds per case and round. The stock and four-accumulator implementations of both ISAs still run side by side in Stage 1. The earlier full AVX-512 index run remains available as a separate same-host reference.
+
+With more than four workers the no-finalist run produces 36 timed builds and 1,008 search batches. One new finalist gives 84 builds and 2,160 batches. The final **`evidence.tar.gz`** retains the 1,000,000-byte limit. It includes `micro.tsv` (all timings, seeds, working-set sizes and actual kernel names), `selection.json`, a disassembly of named kernel symbols when `nm`/`objdump` and space permit, and the build/search/quality tables. Send this single archive back. `export.py` can rebuild it from the saved run. An optional short functional test is `python3 "$bench/bench.py" smoke --tune` with the same `--work-dir` if needed.
+
 ## Build and prepare on the server
 
 Use a Linux x86-64 host with AVX-512F, the Rust toolchain pinned in `rust-toolchain.toml`, a C/C++ toolchain, CMake, pkg-config, protoc, Python 3.8+ and util-linux. The Python scripts use the standard library. The first Cargo build needs access to a crates.io mirror or a populated Cargo cache. An installed toolchain and a complete cache support `CARGO_NET_OFFLINE=true`. Preparation and measurement use local files. Choose a local filesystem with room for Cargo outputs, the two datasets, index-build spill files and one working index.

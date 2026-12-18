@@ -7,9 +7,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 
 use lance_core::utils::cpu::Kernel;
 
-use super::{
-    L2_F32, L2_F32_FOUR_ACCUMULATORS, PairKernel, assert_batch_output_layout, assert_equal_lengths,
-};
+use super::{L2_F32, PairKernel, assert_batch_output_layout, assert_equal_lengths};
 
 static CONFIG: OnceLock<Selected> = OnceLock::new();
 static CALLS: AtomicU64 = AtomicU64::new(0);
@@ -31,27 +29,30 @@ pub fn enabled() -> bool {
 
 /// Select a checked kernel. The native control is only for local A/A plumbing tests.
 pub fn configure(arm: &str, trace: bool) -> Result<&'static str, &'static str> {
+    if matches!(arm, "baseline" | "avx512-4acc")
+        && (L2_F32.selected().name() != "l2_f32_avx512"
+            || super::L2_F32_FOUR_ACCUMULATORS.selected().name() != "l2_f32_avx512")
+    {
+        return Err("this experiment requires stock AVX-512F dispatch in both build and search");
+    }
     let candidate = match arm {
         "native-control" => L2_F32.selected(),
-        "baseline" | "avx512-4acc" => {
-            if L2_F32.selected().name() != "l2_f32_avx512"
-                || L2_F32_FOUR_ACCUMULATORS.selected().name() != "l2_f32_avx512"
-            {
-                return Err(
-                    "this experiment requires stock AVX-512F dispatch in both build and search",
-                );
-            }
-            #[cfg(target_arch = "x86_64")]
-            {
-                if arm == "baseline" {
-                    &super::x86::L2_F32_AVX512
-                } else {
-                    &super::x86::L2_F32_AVX512_4ACC
-                }
-            }
-            #[cfg(not(target_arch = "x86_64"))]
-            return Err("this experiment requires x86-64 AVX-512F");
-        }
+        #[cfg(target_arch = "x86_64")]
+        "baseline" => &super::x86::L2_F32_AVX512,
+        #[cfg(target_arch = "x86_64")]
+        "avx512-4acc" => &super::x86::L2_F32_AVX512_4ACC,
+        #[cfg(target_arch = "x86_64")]
+        "a1u8" => &super::x86::L2_F32_AVX512_A1U8,
+        #[cfg(target_arch = "x86_64")]
+        "a2u8" => &super::x86::L2_F32_AVX512_A2U8,
+        #[cfg(target_arch = "x86_64")]
+        "a4u8" => &super::x86::L2_F32_AVX512_A4U8,
+        #[cfg(target_arch = "x86_64")]
+        "a8u8" => &super::x86::L2_F32_AVX512_A8U8,
+        #[cfg(target_arch = "x86_64")]
+        "avx2-baseline" => &super::x86::L2_F32_AVX_FMA,
+        #[cfg(target_arch = "x86_64")]
+        "avx2-a4u4" => &super::x86::L2_F32_AVX2_FMA_4ACC,
         _ => return Err("unknown benchmark kernel"),
     };
     let kernel = candidate.kernel().ok_or("unsupported kernel")?;

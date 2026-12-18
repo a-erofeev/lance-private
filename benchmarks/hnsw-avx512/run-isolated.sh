@@ -4,13 +4,15 @@ export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C PYTHONDONTWRITEBYTECODE=1
 here=$(cd -- "$(dirname -- "$0")" && pwd -P)
 work="$here/work"
 resume=()
+tune=()
 cores=()
 while (( $# )); do
     case "$1" in
         --work-dir) work=$(realpath -e -- "${2:?missing workspace}"); shift 2 ;;
-        --resume) [[ ${2:-} =~ ^full-[0-9]{8}T[0-9]{6}Z-[a-zA-Z0-9_]+$ ]] || { echo "Invalid run name" >&2; exit 2; }; resume=(--resume "$2"); shift 2 ;;
+        --resume) [[ ${2:-} =~ ^(tune-)?full-[0-9]{8}T[0-9]{6}Z-[a-zA-Z0-9_]+$ ]] || { echo "Invalid run name" >&2; exit 2; }; resume=(--resume "$2"); shift 2 ;;
+        --tune) tune=(--tune); shift ;;
         --cores) [[ ${2:-} =~ ^[1-9][0-9]*$ ]] || { echo "--cores needs a positive integer" >&2; exit 2; }; cores=(--cores "$2"); shift 2 ;;
-        --help|-h) echo "Usage: sudo $0 [--work-dir PATH] [--cores N] [--resume RUN_NAME]"; exit 0 ;;
+        --help|-h) echo "Usage: sudo $0 [--work-dir PATH] [--cores N] [--tune] [--resume RUN_NAME]"; exit 0 ;;
         *) echo "Unknown argument: $1" >&2; exit 2 ;;
     esac
 done
@@ -107,7 +109,7 @@ echo "Reserved CPUs $reserved, $workers physical workers ($cpus), NUMA node $nod
 (
     echo "$BASHPID" > "$group/cgroup.procs"
     exec "${as_user[@]}" env LC_ALL=C PYTHONDONTWRITEBYTECODE=1 BENCH_CPUS="$cpus" BENCH_RESERVED="$reserved" \
-        BENCH_NODE="$node" BENCH_GROUP="${group##*/}" taskset -c "$cpus" python3 -B "$here/bench.py" full --work-dir "$work" "${resume[@]}"
+        BENCH_NODE="$node" BENCH_GROUP="${group##*/}" taskset -c "$cpus" python3 -B "$here/bench.py" full --work-dir "$work" "${tune[@]}" "${resume[@]}"
 ) &
 worker=$!
 wait "$worker"

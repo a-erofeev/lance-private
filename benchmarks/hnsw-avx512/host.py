@@ -179,11 +179,12 @@ def cpuinfo():
     return info
 
 
-def check_isa(cpus):
+def check_isa(cpus, required=("avx512f",)):
     info = cpuinfo()
     for cpu in cpu_set(cpus):
-        if "avx512f" not in info[cpu].get("flags", "").split():
-            raise RuntimeError(f"CPU {cpu} lacks AVX-512F")
+        missing = set(required).difference(info[cpu].get("flags", "").split())
+        if missing:
+            raise RuntimeError(f"CPU {cpu} lacks {', '.join(sorted(missing))}")
 
 
 if __name__ == "__main__":

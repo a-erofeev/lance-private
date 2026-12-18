@@ -1510,6 +1510,69 @@ mod x86 {
         }
     }
 
+    // Keep eight vector blocks per source iteration for every accumulator count.
+    #[cfg(feature = "hnsw-avx512-bench")]
+    #[target_feature(enable = "avx512f")]
+    #[inline]
+    fn l2_avx512_u8<const N: usize>(x: &[f32], y: &[f32]) -> f32 {
+        let dim = x.len().min(y.len());
+        if dim < 64 {
+            return l2_f32_avx512(x, y);
+        }
+        let accumulate = |acc, a: &[f32; 16], b: &[f32; 16]| {
+            // SAFETY: Each input contains 16 floats and loadu permits any alignment.
+            let d =
+                unsafe { _mm512_sub_ps(_mm512_loadu_ps(a.as_ptr()), _mm512_loadu_ps(b.as_ptr())) };
+            _mm512_fmadd_ps(d, d, acc)
+        };
+        let (xb, xt) = x[..dim].as_chunks::<16>();
+        let (yb, yt) = y[..dim].as_chunks::<16>();
+        let (xg, xr) = xb.as_chunks::<8>();
+        let (yg, yr) = yb.as_chunks::<8>();
+        let mut acc = [_mm512_setzero_ps(); N];
+        for (a, b) in xg.iter().zip(yg) {
+            for i in 0..8 {
+                acc[i % N] = accumulate(acc[i % N], &a[i], &b[i]);
+            }
+        }
+        // Static indices keep the remaining blocks in the same registers as the main loop.
+        for i in 0..7 {
+            if i < xr.len() {
+                acc[i % N] = accumulate(acc[i % N], &xr[i], &yr[i]);
+            }
+        }
+        let mut step = 1;
+        while step < N {
+            for i in (0..N).step_by(2 * step) {
+                acc[i] = _mm512_add_ps(acc[i], acc[i + step]);
+            }
+            step *= 2;
+        }
+        let tail: f32 = xt.iter().zip(yt).map(|(&a, &b)| (a - b) * (a - b)).sum();
+        _mm512_reduce_add_ps(acc[0]) + tail
+    }
+
+    #[cfg(feature = "hnsw-avx512-bench")]
+    macro_rules! u8_candidate {
+        ($candidate:ident, $function:ident, $count:literal) => {
+            lance_core::target_kernel! {
+                #[target_features("avx512f")]
+                #[candidate(pub(super) $candidate: PairKernel)]
+                fn $function(x: &[f32], y: &[f32]) -> f32 {
+                    l2_avx512_u8::<$count>(x, y)
+                }
+            }
+        };
+    }
+    #[cfg(feature = "hnsw-avx512-bench")]
+    u8_candidate!(L2_F32_AVX512_A1U8, l2_f32_avx512_a1u8, 1);
+    #[cfg(feature = "hnsw-avx512-bench")]
+    u8_candidate!(L2_F32_AVX512_A2U8, l2_f32_avx512_a2u8, 2);
+    #[cfg(feature = "hnsw-avx512-bench")]
+    u8_candidate!(L2_F32_AVX512_A4U8, l2_f32_avx512_a4u8, 4);
+    #[cfg(feature = "hnsw-avx512-bench")]
+    u8_candidate!(L2_F32_AVX512_A8U8, l2_f32_avx512_a8u8, 8);
+
     lance_core::target_kernel! {
         #[target_features("avx", "fma")]
         #[candidate(pub(super) L2_F32_AVX_FMA: PairKernel)]

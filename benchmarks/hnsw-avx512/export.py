@@ -14,7 +14,7 @@ import tempfile
 from itertools import product
 from pathlib import Path
 
-from common import ARMS, BUILDS, DATA, read
+from common import DATA, KERNELS, REPEATS, index_plan, read
 
 
 def tsv(rows):
@@ -43,12 +43,11 @@ def archive(files):
 
 def timed_record(record, arm, cfg):
     actual = "native-control" if cfg["control"] else arm
-    expected = {"baseline": "l2_f32_avx512", "avx512-4acc": "l2_f32_avx512_4acc"}
     if (
         record["arm"] != actual
         or record["trace"]
         or record["calls"] != 0
-        or (not cfg["control"] and record["kernel"] != expected[arm])
+        or (not cfg["control"] and record["kernel"] != KERNELS[arm])
     ):
         raise ValueError(f"Unverified timed worker for {arm}")
     return record["result"]
@@ -154,11 +153,32 @@ def export(
     build_rows, search_rows, comparisons, examples = [], [], [], []
     uuids = set()
     training = {}
+    finalists = None
+    extras = {}
+    if "micro" in cfg:
+        from tuning import micro_evidence
+
+        decision, micro = micro_evidence(run, cfg)
+        if decision != read(run / "selection.json"):
+            raise ValueError("Index selection differs from the measured microbenchmark")
+        finalists = decision["finalists"]
+        extras = {
+            "selection.json": json.dumps(decision, sort_keys=True).encode(),
+            "micro.tsv": tsv(micro),
+        }
+        if not cfg["control"]:
+            extras["kernel-assembly.txt"] = (run / "kernel-assembly.txt").read_bytes()
+    searches, pairs = index_plan(finalists)
+    arms = {REPEATS.get(b, b) for b in searches} | {
+        arm for order in searches.values() for arm in order
+    }
     checks = read(run / "dispatch.json")
     for ds in DATA:
-        for arm in ARMS:
+        for arm in arms:
             d = checks[ds + "/" + arm]
-            if min(d["fixtures"], d["build_calls"], d["measured_search_calls"]) <= 0:
+            if min(
+                d["fixtures"], d["build_calls"], d["measured_search_calls"]
+            ) <= 0 or (not cfg["control"] and d["kernel"] != KERNELS[arm]):
                 raise ValueError("Dispatch evidence missing")
     for ds, p in cases:
         reference = read(run / "reference" / (ds + ".json"))
@@ -198,9 +218,9 @@ def export(
         for r in rounds:
             folder = run / f"{ds}-p{p}" / f"r{r}"
             id_by_build = {}
-            for build in BUILDS:
+            for build in searches:
                 rec = read(folder / build / "build.json")
-                arm = "baseline" if build == "baseline-repeat" else build
+                arm = REPEATS.get(build, build)
                 b = timed_record(rec, arm, cfg)
                 if (
                     b["uuid"] in uuids
@@ -230,9 +250,8 @@ def export(
                 )
                 cells = {}
                 truths = [set(t[:k]) for t in truth]
-                for build in BUILDS:
-                    search_arms = ("baseline",) if build == "baseline-repeat" else ARMS
-                    for search in search_arms:
+                for build in searches:
+                    for search in searches[build]:
                         rec = read(
                             folder / build / f"p{probe}-k{k}-c{c}-{search}.json.gz"
                         )
@@ -261,14 +280,6 @@ def export(
                             )
                         )
                         cells[build, search] = answers
-                base = ("baseline", "baseline")
-                pairs = [
-                    (base, ("baseline", "avx512-4acc")),
-                    (("avx512-4acc", "baseline"), ("avx512-4acc", "avx512-4acc")),
-                    (base, ("avx512-4acc", "baseline")),
-                    (base, ("avx512-4acc", "avx512-4acc")),
-                    (base, ("baseline-repeat", "baseline")),
-                ]
                 for left, right in pairs:
                     labels = dict(
                         **keys,
@@ -377,7 +388,16 @@ def export(
             p95="per-batch nearest rank",
         ),
     )
+    if finalists is not None:
+        manifest.update(
+            campaign="accumulator-tuning",
+            micro=cfg["micro"],
+            micro_rows=len(micro),
+            avx512_finalists=finalists,
+            index_search_arms=searches,
+        )
     files = {
+        **extras,
         "build.tsv": tsv(build_rows),
         "search.tsv": tsv(search_rows),
         "quality.tsv": tsv(comparisons),
@@ -387,15 +407,18 @@ def export(
 
     def pack():
         manifest["examples"] = len(examples) if "examples.tsv" in files else 0
+        if finalists is not None:
+            manifest["assembly_included"] = "kernel-assembly.txt" in files
         files["manifest.json"] = json.dumps(
             manifest, sort_keys=True, separators=(",", ":")
         ).encode()
         return archive(files)
 
     payload = pack()
-    if len(payload) > max_bytes and "examples.tsv" in files:
-        del files["examples.tsv"]
-        payload = pack()
+    for optional in ("examples.tsv", "kernel-assembly.txt"):
+        if len(payload) > max_bytes and optional in files:
+            del files[optional]
+            payload = pack()
     if len(payload) > max_bytes:
         raise ValueError(
             f"Required tables occupy {len(payload)} bytes (limit {max_bytes}). Select --case or --round."

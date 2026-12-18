@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 // SPDX-FileCopyrightText: Copyright The Lance Authors
 
+mod micro;
+
 use std::fs::{self, File};
 use std::io::{BufReader, Read};
 use std::path::Path;
@@ -376,6 +378,13 @@ async fn run(args: &[String]) -> Result<Value> {
     let kernel = hnsw_bench::configure(arm, trace)?;
     let result = match op {
         ["check"] => numeric_check()?,
+        ["micro", d, access, bytes, passes, seed] => micro::measure(
+            d.parse()?,
+            access,
+            bytes.parse()?,
+            passes.parse()?,
+            seed.parse()?,
+        )?,
         ["build", path, d, n, p] => build(path, d.parse()?, n.parse()?, p.parse()?).await?,
         ["query", path, corpus, d, uuid, k, p, c] => {
             Search {
