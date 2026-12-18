@@ -1,0 +1,9 @@
+dataset	parts	round	probes	k	concurrency	left_build	left_search	right_build	right_search	source_query	gained	lost	set_changed	shared_bits_changed
+sift1m	1024	0	16	10	1	baseline	baseline	avx512-4acc	baseline	0		872728	1	0
+sift1m	1024	0	16	10	1	baseline	baseline	avx512-4acc	baseline	39		458649	1	0
+sift1m	1024	0	16	10	1	baseline	baseline	avx512-4acc	baseline	58	716064	949157	1	0
+sift1m	1024	0	16	10	1	baseline	baseline	avx512-4acc	baseline	78	547884	465039	1	0
+sift1m	1024	0	16	10	1	baseline	baseline	avx512-4acc	baseline	117		8874,150517	1	0
+sift1m	1024	0	16	10	1	baseline	baseline	avx512-4acc	baseline	136		437150	1	0
+sift1m	1024	0	16	10	1	baseline	baseline	avx512-4acc	baseline	175	22124,226458		1	0
+sift1m	1024	0	16	10	1	baseline	baseline	avx512-4acc	baseline	195		792672	1	0
