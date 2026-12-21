@@ -140,6 +140,9 @@ impl Default for KMeansParams {
             balance_factor: 0.0,
             hierarchical_k: 16,
             refine_iters: 0,
+            #[cfg(feature = "vamana-avx512-bench")]
+            seed: lance_linalg::distance::l2::vamana_bench::seed(),
+            #[cfg(not(feature = "vamana-avx512-bench"))]
             seed: None,
             on_progress: None,
         }
@@ -239,6 +242,18 @@ fn kmeans_random_init<T: ArrowPrimitiveType>(
             .flat_map(|&i| data[i * dimension..(i + 1) * dimension].iter())
             .copied(),
     );
+    #[cfg(feature = "vamana-avx512-bench")]
+    if lance_linalg::distance::l2::vamana_bench::seed().is_some() {
+        let mut hash = blake3::Hasher::new();
+        for row in &chosen {
+            hash.update(&row.to_le_bytes());
+        }
+        hash.update(centroids.values().inner().as_slice());
+        lance_linalg::distance::l2::vamana_bench::record(
+            "init".into(),
+            hash.finalize().to_hex().to_string(),
+        );
+    }
     KMeans {
         centroids: Arc::new(centroids),
         dimension,

@@ -1429,6 +1429,7 @@ impl<S: IvfSubIndex + 'static, Q: Quantization + 'static> IvfIndexBuilder<S, Q> 
                     }
 
                     let (storage, sub_index) = Self::build_index(
+                        output_partition_id,
                         distance_type,
                         quantizer,
                         sub_index_params,
@@ -1600,6 +1601,7 @@ impl<S: IvfSubIndex + 'static, Q: Quantization + 'static> IvfIndexBuilder<S, Q> 
                                             return Ok(None);
                                         }
                                         let (storage, sub_index) = Self::build_index(
+                                            partition_id,
                                             distance_type,
                                             quantizer,
                                             sub_index_params,
@@ -1660,6 +1662,7 @@ impl<S: IvfSubIndex + 'static, Q: Quantization + 'static> IvfIndexBuilder<S, Q> 
     #[instrument(name = "build_index", level = "debug", skip_all)]
     #[allow(clippy::too_many_arguments)]
     fn build_index(
+        _partition_id: usize,
         distance_type: DistanceType,
         quantizer: Q,
         sub_index_params: S::BuildParams,
@@ -1670,6 +1673,17 @@ impl<S: IvfSubIndex + 'static, Q: Quantization + 'static> IvfIndexBuilder<S, Q> 
     ) -> Result<(Q::Storage, S)> {
         let frag_reuse_index = frag_reuse_index
             .map(|index| Arc::new(CompactFragReuseIndexHandle(index)) as Arc<dyn RowIdRemapper>);
+        #[cfg(feature = "vamana-avx512-bench")]
+        let batches = if lance_linalg::distance::l2::vamana_bench::seed().is_some() {
+            let first = batches
+                .first()
+                .ok_or_else(|| Error::index("missing controlled partition batches"))?;
+            let rows = arrow::compute::concat_batches(&first.schema(), &batches)?;
+            let order = sort_to_indices(&rows[ROW_ID], None, None)?;
+            vec![arrow::compute::take_record_batch(&rows, &order)?]
+        } else {
+            batches
+        };
         let storage =
             StorageBuilder::new_with_remapper(column, distance_type, quantizer, frag_reuse_index)?
                 .build(batches)?;
@@ -1678,6 +1692,35 @@ impl<S: IvfSubIndex + 'static, Q: Quantization + 'static> IvfIndexBuilder<S, Q> 
             None => S::index_vectors(&storage, sub_index_params)?,
         };
 
+        #[cfg(feature = "vamana-avx512-bench")]
+        if lance_linalg::distance::l2::vamana_bench::seed().is_some() {
+            let graph = sub_index.to_batch()?;
+            let ids = graph.column(0).as_primitive::<UInt64Type>();
+            let neighbors = graph.column(1).as_list::<i32>();
+            let mut hash = blake3::Hasher::new();
+            hash.update(ids.values().inner().as_slice());
+            for offset in neighbors.value_offsets() {
+                hash.update(&offset.to_le_bytes());
+            }
+            hash.update(
+                neighbors
+                    .values()
+                    .as_primitive::<arrow_array::types::UInt32Type>()
+                    .values()
+                    .inner()
+                    .as_slice(),
+            );
+            let schema = graph.schema();
+            let metadata = schema
+                .metadata()
+                .get(S::metadata_key())
+                .ok_or_else(|| Error::index("missing Vamana partition metadata"))?;
+            hash.update(metadata.as_bytes());
+            lance_linalg::distance::l2::vamana_bench::record(
+                format!("partition-{_partition_id}"),
+                hash.finalize().to_hex().to_string(),
+            );
+        }
         Ok((storage, sub_index))
     }
 

@@ -157,6 +157,7 @@ name = "arrow_ordering"
 test = false
 
 [features]
+vamana-avx512-bench = ["lance-index/vamana-avx512-bench", "lance-linalg/vamana-avx512-bench"]
 default = ["aws", "azure", "gcp", "oss", "huggingface", "tencent", "tos", "goosefs", "geo"]
 backtrace = ["lance-core/backtrace"]
 fp16kernels = ["lance-linalg/fp16kernels"]
@@ -188,6 +189,10 @@ slow_tests = []
 # Compile the RocksDB comparison arm of the (disabled) mem_wal_kv_point_lookup
 # bench. Commented out so it stays out of CI's all-features build.
 # bench-rocksdb = ["dep:rocksdb"]
+
+[[bin]]
+name = "vamana-avx512-bench"
+required-features = ["vamana-avx512-bench"]
 
 [[bin]]
 name = "lq"

@@ -323,10 +323,18 @@ fn l2_f16_with(backend: HalfBackend, x: &[f16], y: &[f16]) -> f32 {
     }
 }
 
+/// Per-process pairwise L2 dispatch and reproducibility checks for the Vamana experiment.
+#[cfg(feature = "vamana-avx512-bench")]
+pub mod vamana_bench;
+
 impl L2 for f32 {
     #[inline]
     fn l2(x: &[Self], y: &[Self]) -> f32 {
         assert_equal_lengths(x.len(), y.len());
+        #[cfg(feature = "vamana-avx512-bench")]
+        if let Some(value) = vamana_bench::pair(x, y) {
+            return value;
+        }
         L2_F32.get().call(x, y)
     }
 
@@ -725,6 +733,80 @@ mod x86 {
             .sum();
 
         (acc_sum + tail) as f32
+    }
+
+    #[cfg(feature = "vamana-avx512-bench")]
+    lance_core::target_kernel! {
+        #[target_features("avx512f")]
+        #[candidate(pub(super) L2_F32_AVX512_4ACC: PairKernel)]
+        #[inline]
+        fn l2_f32_avx512_4acc(x: &[f32], y: &[f32]) -> f32 {
+            let dim = x.len().min(y.len());
+            if dim < 64 {
+                return l2_f32_avx512(x, y);
+            }
+            let accumulate = |acc, a: &[f32; 16], b: &[f32; 16]| {
+                // SAFETY: Each array contains 16 floats and loadu accepts any alignment.
+                let delta = unsafe { _mm512_sub_ps(_mm512_loadu_ps(a.as_ptr()), _mm512_loadu_ps(b.as_ptr())) };
+                _mm512_fmadd_ps(delta, delta, acc)
+            };
+            let (x, xt) = x[..dim].as_chunks::<16>();
+            let (y, yt) = y[..dim].as_chunks::<16>();
+            let (x, xr) = x.as_chunks::<4>();
+            let (y, yr) = y.as_chunks::<4>();
+            let mut sums = [_mm512_setzero_ps(); 4];
+            for (a, b) in x.iter().zip(y) {
+                for i in 0..4 {
+                    sums[i] = accumulate(sums[i], &a[i], &b[i]);
+                }
+            }
+            let mut sum = _mm512_add_ps(_mm512_add_ps(sums[0], sums[1]), _mm512_add_ps(sums[2], sums[3]));
+            for (a, b) in xr.iter().zip(yr) {
+                sum = accumulate(sum, a, b);
+            }
+            let tail: f32 = xt.iter().zip(yt).map(|(&a, &b)| (a-b)*(a-b)).sum();
+            _mm512_reduce_add_ps(sum) + tail
+        }
+    }
+
+    #[cfg(feature = "vamana-avx512-bench")]
+    lance_core::target_kernel! {
+        #[target_features("avx2", "fma")]
+        #[candidate(pub(super) L2_F32_AVX2_FMA_4ACC: PairKernel)]
+        #[inline]
+        fn l2_f32_avx2_fma_4acc(x: &[f32], y: &[f32]) -> f32 {
+            let dim = x.len().min(y.len());
+            if dim < 32 {
+                return l2_f32_avx_fma(x, y);
+            }
+            let accumulate = |sum, x: &[f32; 8], y: &[f32; 8]| {
+                // SAFETY: Each input holds eight floats and loadu permits any alignment.
+                let (x, y) = unsafe { (_mm256_loadu_ps(x.as_ptr()), _mm256_loadu_ps(y.as_ptr())) };
+                let diff = _mm256_sub_ps(x, y);
+                _mm256_fmadd_ps(diff, diff, sum)
+            };
+            // Four eight-lane FMAs cover 32 coordinates without a loop-carried dependency between chains.
+            let (x, x_tail) = x[..dim].as_chunks::<8>();
+            let (y, y_tail) = y[..dim].as_chunks::<8>();
+            let (x, x_rem) = x.as_chunks::<4>();
+            let (y, y_rem) = y.as_chunks::<4>();
+            let mut sums = [_mm256_setzero_ps(); 4];
+            for (x, y) in x.iter().zip(y) {
+                for i in 0..4 {
+                    sums[i] = accumulate(sums[i], &x[i], &y[i]);
+                }
+            }
+            let mut sum = _mm256_add_ps(
+                _mm256_add_ps(sums[0], sums[1]),
+                _mm256_add_ps(sums[2], sums[3]),
+            );
+            for (x, y) in x_rem.iter().zip(y_rem) {
+                sum = accumulate(sum, x, y);
+            }
+            let tail: f32 = x_tail.iter().zip(y_tail).map(|(&a, &b)| (a - b) * (a - b)).sum();
+            // SAFETY: AVX2 includes the AVX instructions used by the horizontal sum.
+            (unsafe { hsum256_ps(sum) }) + tail
+        }
     }
 
     lance_core::target_kernel! {

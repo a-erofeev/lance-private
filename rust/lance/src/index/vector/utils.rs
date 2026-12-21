@@ -427,6 +427,14 @@ fn vector_column_to_fsl(batch: &RecordBatch, column: &str) -> Result<FixedSizeLi
     }
 }
 
+fn training_rng(_stream: u64) -> SmallRng {
+    #[cfg(feature = "vamana-avx512-bench")]
+    if let Some(seed) = lance_linalg::distance::l2::vamana_bench::seed() {
+        return SmallRng::seed_from_u64(seed ^ _stream.rotate_left(32));
+    }
+    SmallRng::from_os_rng()
+}
+
 /// Scan the entire dataset to collect training data, optionally filtering nulls.
 ///
 /// Used when the dataset is small enough that random sampling is unnecessary.
@@ -437,6 +445,10 @@ async fn scan_all_training_data(
     fragment_ids: Option<&[u32]>,
 ) -> Result<RecordBatch> {
     let mut scanner = dataset.scan();
+    #[cfg(feature = "vamana-avx512-bench")]
+    if lance_linalg::distance::l2::vamana_bench::seed().is_some() {
+        scanner.scan_in_order(true);
+    }
     scanner.project(&[column])?;
     if let Some(fragment_ids) = fragment_ids {
         scanner.with_fragments(resolve_scan_fragments(dataset, fragment_ids)?);
@@ -629,7 +641,7 @@ fn sample_training_data_scan_by_indices(
             projection,
             selected_fragments,
             RoaringTreemap::new(),
-            SmallRng::from_os_rng(),
+            training_rng(1),
             still_needed,
         ),
         move |(
@@ -860,7 +872,7 @@ where
         values_buf.as_slice_mut(),
         num_rows_out,
         byte_width,
-        &mut SmallRng::from_os_rng(),
+        &mut training_rng(2),
     );
 
     info!(
@@ -1098,7 +1110,7 @@ fn filter_non_null_rows(array: ArrayRef, batch: RecordBatch) -> Result<RecordBat
 /// - Dense: Fisher-Yates partial shuffle, O(num_rows) allocation.
 fn generate_random_indices(num_rows: usize, k: usize) -> Vec<u64> {
     assert!(k <= num_rows);
-    let mut rng = SmallRng::from_os_rng();
+    let mut rng = training_rng(3);
     let mut indices = if k * 2 < num_rows {
         let mut set = std::collections::HashSet::with_capacity(k);
         while set.len() < k {
@@ -1140,7 +1152,7 @@ fn random_ranges(
     byte_width: usize,
 ) -> impl Iterator<Item = std::ops::Range<u64>> + Send {
     let rows_per_batch = 1.max(block_size / byte_width);
-    let mut rng = SmallRng::from_os_rng();
+    let mut rng = training_rng(4);
     let num_bins = num_rows.div_ceil(rows_per_batch);
 
     let bins_iter: Box<dyn Iterator<Item = usize> + Send> = if sample_size_hint * 5 >= num_rows {

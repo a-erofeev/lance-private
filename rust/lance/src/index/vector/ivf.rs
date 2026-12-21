@@ -1901,6 +1901,16 @@ pub async fn build_ivf_model(
     );
     let training_data =
         maybe_sample_training_data(dataset, column, sample_size_hint, fragment_ids).await?;
+    #[cfg(feature = "vamana-avx512-bench")]
+    if lance_linalg::distance::l2::vamana_bench::seed().is_some() {
+        let values = training_data.values().as_primitive::<Float32Type>();
+        lance_linalg::distance::l2::vamana_bench::record(
+            "sample".into(),
+            blake3::hash(values.values().inner().as_slice())
+                .to_hex()
+                .to_string(),
+        );
+    }
     info!(
         "Finished loading training data in {:02} seconds",
         start.elapsed().as_secs_f32()

@@ -102,6 +102,7 @@ chrono.workspace = true
 uuid.workspace = true
 
 [features]
+vamana-avx512-bench = ["lance-linalg/vamana-avx512-bench"]
 geo = ["dep:lance-geo", "lance-geo/geo", "dep:geoarrow-array", "dep:geoarrow-schema", "dep:geo-types"]
 protoc = ["dep:protobuf-src"]
 jieba-rs = ["tokenizer-jieba"]
