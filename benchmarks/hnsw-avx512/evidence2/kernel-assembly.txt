@@ -1,0 +1,2331 @@
+
+driver:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000dc30e30 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8613l2_f32_avx512.llvm.5544719081969295086>:
+ dc30e30:	push   rbx
+ dc30e31:	movabs r8,0x1ffffffffffffff0
+ dc30e3b:	cmp    rcx,rsi
+ dc30e3e:	mov    r10,rsi
+ dc30e41:	cmovb  r10,rcx
+ dc30e45:	mov    rax,r10
+ dc30e48:	and    rax,r8
+ dc30e4b:	mov    r9,r10
+ dc30e4e:	shr    r9,0x4
+ dc30e52:	je     dc30e6d <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8613l2_f32_avx512.llvm.5544719081969295086+0x3d>
+ dc30e54:	and    r9d,0x7
+ dc30e58:	cmp    r10,0x80
+ dc30e5f:	jae    dc30e76 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8613l2_f32_avx512.llvm.5544719081969295086+0x46>
+ dc30e61:	vxorps xmm0,xmm0,xmm0
+ dc30e65:	xor    r11d,r11d
+ dc30e68:	jmp    dc30f53 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8613l2_f32_avx512.llvm.5544719081969295086+0x123>
+ dc30e6d:	vxorps xmm0,xmm0,xmm0
+ dc30e71:	jmp    dc30f8d <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8613l2_f32_avx512.llvm.5544719081969295086+0x15d>
+ dc30e76:	and    r10,0xffffffffffffff80
+ dc30e7a:	vxorps xmm0,xmm0,xmm0
+ dc30e7e:	xor    r11d,r11d
+ dc30e81:	data16 data16 data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+ dc30e90:	vmovups zmm1,ZMMWORD PTR [rdi+r11*4]
+ dc30e97:	vmovups zmm2,ZMMWORD PTR [rdi+r11*4+0x40]
+ dc30e9f:	vmovups zmm3,ZMMWORD PTR [rdi+r11*4+0x80]
+ dc30ea7:	vmovups zmm4,ZMMWORD PTR [rdi+r11*4+0xc0]
+ dc30eaf:	vsubps zmm1,zmm1,ZMMWORD PTR [rdx+r11*4]
+ dc30eb6:	vfmadd213ps zmm1,zmm1,zmm0
+ dc30ebc:	vsubps zmm0,zmm2,ZMMWORD PTR [rdx+r11*4+0x40]
+ dc30ec4:	vfmadd213ps zmm0,zmm0,zmm1
+ dc30eca:	vsubps zmm1,zmm3,ZMMWORD PTR [rdx+r11*4+0x80]
+ dc30ed2:	vsubps zmm2,zmm4,ZMMWORD PTR [rdx+r11*4+0xc0]
+ dc30eda:	vfmadd213ps zmm1,zmm1,zmm0
+ dc30ee0:	vmovups zmm0,ZMMWORD PTR [rdi+r11*4+0x100]
+ dc30ee8:	vsubps zmm0,zmm0,ZMMWORD PTR [rdx+r11*4+0x100]
+ dc30ef0:	vfmadd213ps zmm2,zmm2,zmm1
+ dc30ef6:	vmovups zmm1,ZMMWORD PTR [rdi+r11*4+0x140]
+ dc30efe:	vsubps zmm1,zmm1,ZMMWORD PTR [rdx+r11*4+0x140]
+ dc30f06:	vfmadd213ps zmm0,zmm0,zmm2
+ dc30f0c:	vmovups zmm2,ZMMWORD PTR [rdi+r11*4+0x180]
+ dc30f14:	vsubps zmm2,zmm2,ZMMWORD PTR [rdx+r11*4+0x180]
+ dc30f1c:	vfmadd213ps zmm1,zmm1,zmm0
+ dc30f22:	vmovups zmm0,ZMMWORD PTR [rdi+r11*4+0x1c0]
+ dc30f2a:	vsubps zmm0,zmm0,ZMMWORD PTR [rdx+r11*4+0x1c0]
+ dc30f32:	vfmadd213ps zmm2,zmm2,zmm1
+ dc30f38:	add    r11,0x80
+ dc30f3f:	vfmadd213ps zmm0,zmm0,zmm2
+ dc30f45:	cmp    r10,r11
+ dc30f48:	jne    dc30e90 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8613l2_f32_avx512.llvm.5544719081969295086+0x60>
+ dc30f4e:	test   r9,r9
+ dc30f51:	je     dc30f8d <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8613l2_f32_avx512.llvm.5544719081969295086+0x15d>
+ dc30f53:	lea    r10,[rdx+r11*4]
+ dc30f57:	lea    r11,[rdi+r11*4]
+ dc30f5b:	shl    r9d,0x6
+ dc30f5f:	xor    ebx,ebx
+ dc30f61:	data16 data16 data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+ dc30f70:	vmovups zmm1,ZMMWORD PTR [r11+rbx*1]
+ dc30f77:	vsubps zmm1,zmm1,ZMMWORD PTR [r10+rbx*1]
+ dc30f7e:	vfmadd231ps zmm0,zmm1,zmm1
+ dc30f84:	add    rbx,0x40
+ dc30f88:	cmp    r9,rbx
+ dc30f8b:	jne    dc30f70 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8613l2_f32_avx512.llvm.5544719081969295086+0x140>
+ dc30f8d:	mov    r9,rsi
+ dc30f90:	sub    r9,rax
+ dc30f93:	jb     dc3111a <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8613l2_f32_avx512.llvm.5544719081969295086+0x2ea>
+ dc30f99:	mov    rsi,rcx
+ dc30f9c:	sub    rsi,rax
+ dc30f9f:	jb     dc31130 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8613l2_f32_avx512.llvm.5544719081969295086+0x300>
+ dc30fa5:	cmp    rsi,r9
+ dc30fa8:	cmovb  r9,rsi
+ dc30fac:	test   r9,r9
+ dc30faf:	je     dc30fd1 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8613l2_f32_avx512.llvm.5544719081969295086+0x1a1>
+ dc30fb1:	shl    rax,0x2
+ dc30fb5:	mov    ecx,r9d
+ dc30fb8:	and    ecx,0x7
+ dc30fbb:	cmp    r9,0x8
+ dc30fbf:	jae    dc30fde <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8613l2_f32_avx512.llvm.5544719081969295086+0x1ae>
+ dc30fc1:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c12a9b]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc30fc9:	xor    r10d,r10d
+ dc30fcc:	jmp    dc310c0 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8613l2_f32_avx512.llvm.5544719081969295086+0x290>
+ dc30fd1:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c12a8b]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc30fd9:	jmp    dc310eb <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8613l2_f32_avx512.llvm.5544719081969295086+0x2bb>
+ dc30fde:	add    r8,0x8
+ dc30fe2:	and    r9,r8
+ dc30fe5:	lea    rsi,[rdi+rax*1]
+ dc30fe9:	add    rsi,0x1c
+ dc30fed:	lea    r8,[rdx+rax*1]
+ dc30ff1:	add    r8,0x1c
+ dc30ff5:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c12a67]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc30ffd:	xor    r10d,r10d
+ dc31000:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x1c]
+ dc31007:	vmovss xmm3,DWORD PTR [rsi+r10*4-0x18]
+ dc3100e:	vsubss xmm2,xmm2,DWORD PTR [r8+r10*4-0x1c]
+ dc31015:	vmulss xmm2,xmm2,xmm2
+ dc31019:	vaddss xmm1,xmm1,xmm2
+ dc3101d:	vsubss xmm2,xmm3,DWORD PTR [r8+r10*4-0x18]
+ dc31024:	vmulss xmm2,xmm2,xmm2
+ dc31028:	vaddss xmm1,xmm1,xmm2
+ dc3102c:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x14]
+ dc31033:	vsubss xmm2,xmm2,DWORD PTR [r8+r10*4-0x14]
+ dc3103a:	vmulss xmm2,xmm2,xmm2
+ dc3103e:	vaddss xmm1,xmm1,xmm2
+ dc31042:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x10]
+ dc31049:	vsubss xmm2,xmm2,DWORD PTR [r8+r10*4-0x10]
+ dc31050:	vmulss xmm2,xmm2,xmm2
+ dc31054:	vmovss xmm3,DWORD PTR [rsi+r10*4-0xc]
+ dc3105b:	vsubss xmm3,xmm3,DWORD PTR [r8+r10*4-0xc]
+ dc31062:	vaddss xmm1,xmm1,xmm2
+ dc31066:	vmulss xmm2,xmm3,xmm3
+ dc3106a:	vaddss xmm1,xmm1,xmm2
+ dc3106e:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x8]
+ dc31075:	vsubss xmm2,xmm2,DWORD PTR [r8+r10*4-0x8]
+ dc3107c:	vmulss xmm2,xmm2,xmm2
+ dc31080:	vaddss xmm1,xmm1,xmm2
+ dc31084:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x4]
+ dc3108b:	vsubss xmm2,xmm2,DWORD PTR [r8+r10*4-0x4]
+ dc31092:	vmulss xmm2,xmm2,xmm2
+ dc31096:	vaddss xmm1,xmm1,xmm2
+ dc3109a:	vmovss xmm2,DWORD PTR [rsi+r10*4]
+ dc310a0:	vsubss xmm2,xmm2,DWORD PTR [r8+r10*4]
+ dc310a6:	add    r10,0x8
+ dc310aa:	vmulss xmm2,xmm2,xmm2
+ dc310ae:	vaddss xmm1,xmm1,xmm2
+ dc310b2:	cmp    r9,r10
+ dc310b5:	jne    dc31000 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8613l2_f32_avx512.llvm.5544719081969295086+0x1d0>
+ dc310bb:	test   rcx,rcx
+ dc310be:	je     dc310eb <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8613l2_f32_avx512.llvm.5544719081969295086+0x2bb>
+ dc310c0:	lea    rax,[rax+r10*4]
+ dc310c4:	add    rdx,rax
+ dc310c7:	add    rdi,rax
+ dc310ca:	shl    ecx,0x2
+ dc310cd:	xor    eax,eax
+ dc310cf:	nop
+ dc310d0:	vmovss xmm2,DWORD PTR [rdi+rax*1]
+ dc310d5:	vsubss xmm2,xmm2,DWORD PTR [rdx+rax*1]
+ dc310da:	vmulss xmm2,xmm2,xmm2
+ dc310de:	vaddss xmm1,xmm1,xmm2
+ dc310e2:	add    rax,0x4
+ dc310e6:	cmp    rcx,rax
+ dc310e9:	jne    dc310d0 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8613l2_f32_avx512.llvm.5544719081969295086+0x2a0>
+ dc310eb:	vextractf64x4 ymm2,zmm0,0x1
+ dc310f2:	vaddps ymm0,ymm0,ymm2
+ dc310f6:	vextractf128 xmm2,ymm0,0x1
+ dc310fc:	vaddps xmm0,xmm0,xmm2
+ dc31100:	vshufpd xmm2,xmm0,xmm0,0x1
+ dc31105:	vaddps xmm0,xmm0,xmm2
+ dc31109:	vmovshdup xmm2,xmm0
+ dc3110d:	vaddss xmm0,xmm0,xmm2
+ dc31111:	vaddss xmm0,xmm0,xmm1
+ dc31115:	pop    rbx
+ dc31116:	vzeroupper 
+ dc31119:	ret    
+ dc3111a:	lea    rcx,[rip+0x14f04b7]        # f1215d8 <anon.729bde9a8a90d70c5a13f7e1e5563a8e.130.llvm.5544719081969295086+0x80>
+ dc31121:	mov    rdi,rax
+ dc31124:	mov    rdx,rsi
+ dc31127:	vzeroupper 
+ dc3112a:	call   QWORD PTR [rip+0x159ce10]        # f1cdf40 <_DYNAMIC+0x2b8>
+ dc31130:	lea    r8,[rip+0x14f04b9]        # f1215f0 <anon.729bde9a8a90d70c5a13f7e1e5563a8e.130.llvm.5544719081969295086+0x98>
+ dc31137:	mov    rdi,rax
+ dc3113a:	mov    rsi,rcx
+ dc3113d:	mov    rdx,rcx
+ dc31140:	mov    rcx,r8
+ dc31143:	vzeroupper 
+ dc31146:	call   QWORD PTR [rip+0x159cdf4]        # f1cdf40 <_DYNAMIC+0x2b8>
+
+
+driver:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000dc31450 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8614l2_f32_avx_fma.llvm.5544719081969295086>:
+ dc31450:	push   rbx
+ dc31451:	movabs r8,0x1ffffffffffffff8
+ dc3145b:	cmp    rcx,rsi
+ dc3145e:	mov    r10,rsi
+ dc31461:	cmovb  r10,rcx
+ dc31465:	mov    rax,r10
+ dc31468:	and    rax,r8
+ dc3146b:	mov    r9,r10
+ dc3146e:	shr    r9,0x3
+ dc31472:	je     dc3148a <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8614l2_f32_avx_fma.llvm.5544719081969295086+0x3a>
+ dc31474:	and    r9d,0x7
+ dc31478:	cmp    r10,0x40
+ dc3147c:	jae    dc31493 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8614l2_f32_avx_fma.llvm.5544719081969295086+0x43>
+ dc3147e:	vxorps xmm0,xmm0,xmm0
+ dc31482:	xor    r11d,r11d
+ dc31485:	jmp    dc31560 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8614l2_f32_avx_fma.llvm.5544719081969295086+0x110>
+ dc3148a:	vxorps xmm0,xmm0,xmm0
+ dc3148e:	jmp    dc3158a <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8614l2_f32_avx_fma.llvm.5544719081969295086+0x13a>
+ dc31493:	and    r10,0xffffffffffffffc0
+ dc31497:	vxorps xmm0,xmm0,xmm0
+ dc3149b:	xor    r11d,r11d
+ dc3149e:	xchg   ax,ax
+ dc314a0:	vmovups ymm1,YMMWORD PTR [rdi+r11*4]
+ dc314a6:	vmovups ymm2,YMMWORD PTR [rdi+r11*4+0x20]
+ dc314ad:	vmovups ymm3,YMMWORD PTR [rdi+r11*4+0x40]
+ dc314b4:	vmovups ymm4,YMMWORD PTR [rdi+r11*4+0x60]
+ dc314bb:	vsubps ymm1,ymm1,YMMWORD PTR [rdx+r11*4]
+ dc314c1:	vfmadd213ps ymm1,ymm1,ymm0
+ dc314c6:	vsubps ymm0,ymm2,YMMWORD PTR [rdx+r11*4+0x20]
+ dc314cd:	vfmadd213ps ymm0,ymm0,ymm1
+ dc314d2:	vsubps ymm1,ymm3,YMMWORD PTR [rdx+r11*4+0x40]
+ dc314d9:	vsubps ymm2,ymm4,YMMWORD PTR [rdx+r11*4+0x60]
+ dc314e0:	vfmadd213ps ymm1,ymm1,ymm0
+ dc314e5:	vmovups ymm0,YMMWORD PTR [rdi+r11*4+0x80]
+ dc314ef:	vsubps ymm0,ymm0,YMMWORD PTR [rdx+r11*4+0x80]
+ dc314f9:	vfmadd213ps ymm2,ymm2,ymm1
+ dc314fe:	vmovups ymm1,YMMWORD PTR [rdi+r11*4+0xa0]
+ dc31508:	vsubps ymm1,ymm1,YMMWORD PTR [rdx+r11*4+0xa0]
+ dc31512:	vfmadd213ps ymm0,ymm0,ymm2
+ dc31517:	vmovups ymm2,YMMWORD PTR [rdi+r11*4+0xc0]
+ dc31521:	vsubps ymm2,ymm2,YMMWORD PTR [rdx+r11*4+0xc0]
+ dc3152b:	vfmadd213ps ymm1,ymm1,ymm0
+ dc31530:	vmovups ymm0,YMMWORD PTR [rdi+r11*4+0xe0]
+ dc3153a:	vsubps ymm0,ymm0,YMMWORD PTR [rdx+r11*4+0xe0]
+ dc31544:	vfmadd213ps ymm2,ymm2,ymm1
+ dc31549:	add    r11,0x40
+ dc3154d:	vfmadd213ps ymm0,ymm0,ymm2
+ dc31552:	cmp    r10,r11
+ dc31555:	jne    dc314a0 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8614l2_f32_avx_fma.llvm.5544719081969295086+0x50>
+ dc3155b:	test   r9,r9
+ dc3155e:	je     dc3158a <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8614l2_f32_avx_fma.llvm.5544719081969295086+0x13a>
+ dc31560:	lea    r10,[rdx+r11*4]
+ dc31564:	lea    r11,[rdi+r11*4]
+ dc31568:	shl    r9d,0x5
+ dc3156c:	xor    ebx,ebx
+ dc3156e:	xchg   ax,ax
+ dc31570:	vmovups ymm1,YMMWORD PTR [r11+rbx*1]
+ dc31576:	vsubps ymm1,ymm1,YMMWORD PTR [r10+rbx*1]
+ dc3157c:	vfmadd231ps ymm0,ymm1,ymm1
+ dc31581:	add    rbx,0x20
+ dc31585:	cmp    r9,rbx
+ dc31588:	jne    dc31570 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8614l2_f32_avx_fma.llvm.5544719081969295086+0x120>
+ dc3158a:	mov    r9,rsi
+ dc3158d:	sub    r9,rax
+ dc31590:	jb     dc3170f <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8614l2_f32_avx_fma.llvm.5544719081969295086+0x2bf>
+ dc31596:	mov    rsi,rcx
+ dc31599:	sub    rsi,rax
+ dc3159c:	jb     dc31725 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8614l2_f32_avx_fma.llvm.5544719081969295086+0x2d5>
+ dc315a2:	cmp    rsi,r9
+ dc315a5:	cmovb  r9,rsi
+ dc315a9:	test   r9,r9
+ dc315ac:	je     dc315ce <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8614l2_f32_avx_fma.llvm.5544719081969295086+0x17e>
+ dc315ae:	shl    rax,0x2
+ dc315b2:	mov    ecx,r9d
+ dc315b5:	and    ecx,0x7
+ dc315b8:	cmp    r9,0x8
+ dc315bc:	jae    dc315db <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8614l2_f32_avx_fma.llvm.5544719081969295086+0x18b>
+ dc315be:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c1249e]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc315c6:	xor    r10d,r10d
+ dc315c9:	jmp    dc316c0 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8614l2_f32_avx_fma.llvm.5544719081969295086+0x270>
+ dc315ce:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c1248e]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc315d6:	jmp    dc316eb <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8614l2_f32_avx_fma.llvm.5544719081969295086+0x29b>
+ dc315db:	and    r9,r8
+ dc315de:	lea    rsi,[rdi+rax*1]
+ dc315e2:	add    rsi,0x1c
+ dc315e6:	lea    r8,[rdx+rax*1]
+ dc315ea:	add    r8,0x1c
+ dc315ee:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c1246e]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc315f6:	xor    r10d,r10d
+ dc315f9:	nop    DWORD PTR [rax+0x0]
+ dc31600:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x1c]
+ dc31607:	vmovss xmm3,DWORD PTR [rsi+r10*4-0x18]
+ dc3160e:	vsubss xmm2,xmm2,DWORD PTR [r8+r10*4-0x1c]
+ dc31615:	vmulss xmm2,xmm2,xmm2
+ dc31619:	vaddss xmm1,xmm1,xmm2
+ dc3161d:	vsubss xmm2,xmm3,DWORD PTR [r8+r10*4-0x18]
+ dc31624:	vmulss xmm2,xmm2,xmm2
+ dc31628:	vaddss xmm1,xmm1,xmm2
+ dc3162c:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x14]
+ dc31633:	vsubss xmm2,xmm2,DWORD PTR [r8+r10*4-0x14]
+ dc3163a:	vmulss xmm2,xmm2,xmm2
+ dc3163e:	vaddss xmm1,xmm1,xmm2
+ dc31642:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x10]
+ dc31649:	vsubss xmm2,xmm2,DWORD PTR [r8+r10*4-0x10]
+ dc31650:	vmulss xmm2,xmm2,xmm2
+ dc31654:	vmovss xmm3,DWORD PTR [rsi+r10*4-0xc]
+ dc3165b:	vsubss xmm3,xmm3,DWORD PTR [r8+r10*4-0xc]
+ dc31662:	vaddss xmm1,xmm1,xmm2
+ dc31666:	vmulss xmm2,xmm3,xmm3
+ dc3166a:	vaddss xmm1,xmm1,xmm2
+ dc3166e:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x8]
+ dc31675:	vsubss xmm2,xmm2,DWORD PTR [r8+r10*4-0x8]
+ dc3167c:	vmulss xmm2,xmm2,xmm2
+ dc31680:	vaddss xmm1,xmm1,xmm2
+ dc31684:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x4]
+ dc3168b:	vsubss xmm2,xmm2,DWORD PTR [r8+r10*4-0x4]
+ dc31692:	vmulss xmm2,xmm2,xmm2
+ dc31696:	vaddss xmm1,xmm1,xmm2
+ dc3169a:	vmovss xmm2,DWORD PTR [rsi+r10*4]
+ dc316a0:	vsubss xmm2,xmm2,DWORD PTR [r8+r10*4]
+ dc316a6:	add    r10,0x8
+ dc316aa:	vmulss xmm2,xmm2,xmm2
+ dc316ae:	vaddss xmm1,xmm1,xmm2
+ dc316b2:	cmp    r9,r10
+ dc316b5:	jne    dc31600 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8614l2_f32_avx_fma.llvm.5544719081969295086+0x1b0>
+ dc316bb:	test   rcx,rcx
+ dc316be:	je     dc316eb <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8614l2_f32_avx_fma.llvm.5544719081969295086+0x29b>
+ dc316c0:	lea    rax,[rax+r10*4]
+ dc316c4:	add    rdx,rax
+ dc316c7:	add    rdi,rax
+ dc316ca:	shl    ecx,0x2
+ dc316cd:	xor    eax,eax
+ dc316cf:	nop
+ dc316d0:	vmovss xmm2,DWORD PTR [rdi+rax*1]
+ dc316d5:	vsubss xmm2,xmm2,DWORD PTR [rdx+rax*1]
+ dc316da:	vmulss xmm2,xmm2,xmm2
+ dc316de:	vaddss xmm1,xmm1,xmm2
+ dc316e2:	add    rax,0x4
+ dc316e6:	cmp    rcx,rax
+ dc316e9:	jne    dc316d0 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8614l2_f32_avx_fma.llvm.5544719081969295086+0x280>
+ dc316eb:	vextractf128 xmm2,ymm0,0x1
+ dc316f1:	vaddps xmm0,xmm0,xmm2
+ dc316f5:	vshufpd xmm2,xmm0,xmm0,0x1
+ dc316fa:	vaddps xmm0,xmm0,xmm2
+ dc316fe:	vmovshdup xmm2,xmm0
+ dc31702:	vaddss xmm0,xmm0,xmm2
+ dc31706:	vaddss xmm0,xmm0,xmm1
+ dc3170a:	pop    rbx
+ dc3170b:	vzeroupper 
+ dc3170e:	ret    
+ dc3170f:	lea    rcx,[rip+0x14eff22]        # f121638 <anon.729bde9a8a90d70c5a13f7e1e5563a8e.130.llvm.5544719081969295086+0xe0>
+ dc31716:	mov    rdi,rax
+ dc31719:	mov    rdx,rsi
+ dc3171c:	vzeroupper 
+ dc3171f:	call   QWORD PTR [rip+0x159c81b]        # f1cdf40 <_DYNAMIC+0x2b8>
+ dc31725:	lea    r8,[rip+0x14eff24]        # f121650 <anon.729bde9a8a90d70c5a13f7e1e5563a8e.130.llvm.5544719081969295086+0xf8>
+ dc3172c:	mov    rdi,rax
+ dc3172f:	mov    rsi,rcx
+ dc31732:	mov    rdx,rcx
+ dc31735:	mov    rcx,r8
+ dc31738:	vzeroupper 
+ dc3173b:	call   QWORD PTR [rip+0x159c7ff]        # f1cdf40 <_DYNAMIC+0x2b8>
+
+
+driver:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000dc31ba0 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_4acc.llvm.5544719081969295086>:
+ dc31ba0:	push   rbx
+ dc31ba1:	cmp    rcx,rsi
+ dc31ba4:	mov    rax,rsi
+ dc31ba7:	cmovb  rax,rcx
+ dc31bab:	mov    r8,rax
+ dc31bae:	shr    r8,0x4
+ dc31bb2:	cmp    rax,0x40
+ dc31bb6:	jae    dc31c48 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_4acc.llvm.5544719081969295086+0xa8>
+ dc31bbc:	and    eax,0x30
+ dc31bbf:	test   r8,r8
+ dc31bc2:	je     dc31e79 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_4acc.llvm.5544719081969295086+0x2d9>
+ dc31bc8:	shl    r8,0x6
+ dc31bcc:	vxorps xmm0,xmm0,xmm0
+ dc31bd0:	xor    r9d,r9d
+ dc31bd3:	data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+ dc31be0:	vmovups zmm1,ZMMWORD PTR [rdi+r9*1]
+ dc31be7:	vsubps zmm1,zmm1,ZMMWORD PTR [rdx+r9*1]
+ dc31bee:	vfmadd231ps zmm0,zmm1,zmm1
+ dc31bf4:	add    r9,0x40
+ dc31bf8:	cmp    r8,r9
+ dc31bfb:	jne    dc31be0 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_4acc.llvm.5544719081969295086+0x40>
+ dc31bfd:	mov    r8,rsi
+ dc31c00:	sub    r8,rax
+ dc31c03:	jb     dc31e89 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_4acc.llvm.5544719081969295086+0x2e9>
+ dc31c09:	mov    rsi,rcx
+ dc31c0c:	sub    rsi,rax
+ dc31c0f:	jb     dc32119 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_4acc.llvm.5544719081969295086+0x579>
+ dc31c15:	cmp    rsi,r8
+ dc31c18:	cmovb  r8,rsi
+ dc31c1c:	test   r8,r8
+ dc31c1f:	je     dc31e6c <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_4acc.llvm.5544719081969295086+0x2cc>
+ dc31c25:	shl    eax,0x2
+ dc31c28:	mov    ecx,r8d
+ dc31c2b:	and    ecx,0x7
+ dc31c2e:	cmp    r8,0x8
+ dc31c32:	jae    dc31fcf <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_4acc.llvm.5544719081969295086+0x42f>
+ dc31c38:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c11e24]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc31c40:	xor    r10d,r10d
+ dc31c43:	jmp    dc320c0 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_4acc.llvm.5544719081969295086+0x520>
+ dc31c48:	mov    ecx,eax
+ dc31c4a:	and    ecx,0xf
+ dc31c4d:	mov    esi,r8d
+ dc31c50:	and    esi,0x3
+ dc31c53:	mov    r10,rax
+ dc31c56:	shr    r10,0x6
+ dc31c5a:	cmp    r10,0x1
+ dc31c5e:	jne    dc31c78 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_4acc.llvm.5544719081969295086+0xd8>
+ dc31c60:	vxorps xmm0,xmm0,xmm0
+ dc31c64:	xor    r9d,r9d
+ dc31c67:	vxorps xmm3,xmm3,xmm3
+ dc31c6b:	vxorps xmm1,xmm1,xmm1
+ dc31c6f:	vxorps xmm2,xmm2,xmm2
+ dc31c73:	jmp    dc31d68 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_4acc.llvm.5544719081969295086+0x1c8>
+ dc31c78:	movabs r11,0x7ffffffffffffe
+ dc31c82:	and    r11,r10
+ dc31c85:	vxorps xmm0,xmm0,xmm0
+ dc31c89:	mov    ebx,0x1c0
+ dc31c8e:	xor    r9d,r9d
+ dc31c91:	vxorps xmm3,xmm3,xmm3
+ dc31c95:	vxorps xmm1,xmm1,xmm1
+ dc31c99:	vxorps xmm2,xmm2,xmm2
+ dc31c9d:	nop    DWORD PTR [rax]
+ dc31ca0:	vmovups zmm4,ZMMWORD PTR [rdi+rbx*1-0x1c0]
+ dc31ca8:	vmovups zmm5,ZMMWORD PTR [rdi+rbx*1-0x180]
+ dc31cb0:	vmovups zmm6,ZMMWORD PTR [rdi+rbx*1-0x140]
+ dc31cb8:	vmovups zmm7,ZMMWORD PTR [rdi+rbx*1-0x100]
+ dc31cc0:	vsubps zmm4,zmm4,ZMMWORD PTR [rdx+rbx*1-0x1c0]
+ dc31cc8:	vfmadd213ps zmm4,zmm4,zmm2
+ dc31cce:	vsubps zmm5,zmm5,ZMMWORD PTR [rdx+rbx*1-0x180]
+ dc31cd6:	vsubps zmm6,zmm6,ZMMWORD PTR [rdx+rbx*1-0x140]
+ dc31cde:	vfmadd213ps zmm5,zmm5,zmm1
+ dc31ce4:	vfmadd213ps zmm6,zmm6,zmm3
+ dc31cea:	vsubps zmm7,zmm7,ZMMWORD PTR [rdx+rbx*1-0x100]
+ dc31cf2:	vfmadd213ps zmm7,zmm7,zmm0
+ dc31cf8:	vmovups zmm0,ZMMWORD PTR [rdi+rbx*1-0xc0]
+ dc31d00:	vsubps zmm2,zmm0,ZMMWORD PTR [rdx+rbx*1-0xc0]
+ dc31d08:	vfmadd213ps zmm2,zmm2,zmm4
+ dc31d0e:	vmovups zmm0,ZMMWORD PTR [rdi+rbx*1-0x80]
+ dc31d16:	vsubps zmm1,zmm0,ZMMWORD PTR [rdx+rbx*1-0x80]
+ dc31d1e:	vfmadd213ps zmm1,zmm1,zmm5
+ dc31d24:	vmovups zmm0,ZMMWORD PTR [rdi+rbx*1-0x40]
+ dc31d2c:	vsubps zmm3,zmm0,ZMMWORD PTR [rdx+rbx*1-0x40]
+ dc31d34:	vfmadd213ps zmm3,zmm3,zmm6
+ dc31d3a:	vmovups zmm0,ZMMWORD PTR [rdi+rbx*1]
+ dc31d41:	vsubps zmm0,zmm0,ZMMWORD PTR [rdx+rbx*1]
+ dc31d48:	vfmadd213ps zmm0,zmm0,zmm7
+ dc31d4e:	add    r9,0x2
+ dc31d52:	add    rbx,0x200
+ dc31d59:	cmp    r11,r9
+ dc31d5c:	jne    dc31ca0 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_4acc.llvm.5544719081969295086+0x100>
+ dc31d62:	test   r10b,0x1
+ dc31d66:	je     dc31dda <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_4acc.llvm.5544719081969295086+0x23a>
+ dc31d68:	vmovaps zmm4,zmm2
+ dc31d6e:	vmovaps zmm5,zmm1
+ dc31d74:	vmovaps zmm6,zmm3
+ dc31d7a:	vmovaps zmm7,zmm0
+ dc31d80:	shl    r9,0x8
+ dc31d84:	vmovups zmm0,ZMMWORD PTR [rdi+r9*1]
+ dc31d8b:	vmovups zmm1,ZMMWORD PTR [rdi+r9*1+0x40]
+ dc31d93:	vmovups zmm3,ZMMWORD PTR [rdi+r9*1+0x80]
+ dc31d9b:	vmovups zmm8,ZMMWORD PTR [rdi+r9*1+0xc0]
+ dc31da3:	vsubps zmm2,zmm0,ZMMWORD PTR [rdx+r9*1]
+ dc31daa:	vsubps zmm1,zmm1,ZMMWORD PTR [rdx+r9*1+0x40]
+ dc31db2:	vfmadd213ps zmm2,zmm2,zmm4
+ dc31db8:	vfmadd213ps zmm1,zmm1,zmm5
+ dc31dbe:	vsubps zmm3,zmm3,ZMMWORD PTR [rdx+r9*1+0x80]
+ dc31dc6:	vfmadd213ps zmm3,zmm3,zmm6
+ dc31dcc:	vsubps zmm0,zmm8,ZMMWORD PTR [rdx+r9*1+0xc0]
+ dc31dd4:	vfmadd213ps zmm0,zmm0,zmm7
+ dc31dda:	vaddps zmm0,zmm3,zmm0
+ dc31de0:	vaddps zmm1,zmm2,zmm1
+ dc31de6:	vaddps zmm0,zmm1,zmm0
+ dc31dec:	test   rsi,rsi
+ dc31def:	je     dc31e4d <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_4acc.llvm.5544719081969295086+0x2ad>
+ dc31df1:	movabs r9,0x1fffffffffffffc
+ dc31dfb:	and    r9,r8
+ dc31dfe:	shl    r9,0x6
+ dc31e02:	lea    r10,[rdi+r9*1]
+ dc31e06:	add    r9,rdx
+ dc31e09:	vmovups zmm1,ZMMWORD PTR [r10]
+ dc31e0f:	vsubps zmm1,zmm1,ZMMWORD PTR [r9]
+ dc31e15:	vfmadd231ps zmm0,zmm1,zmm1
+ dc31e1b:	cmp    esi,0x1
+ dc31e1e:	je     dc31e4d <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_4acc.llvm.5544719081969295086+0x2ad>
+ dc31e20:	vmovups zmm1,ZMMWORD PTR [r10+0x40]
+ dc31e27:	vsubps zmm1,zmm1,ZMMWORD PTR [r9+0x40]
+ dc31e2e:	vfmadd231ps zmm0,zmm1,zmm1
+ dc31e34:	cmp    esi,0x2
+ dc31e37:	je     dc31e4d <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_4acc.llvm.5544719081969295086+0x2ad>
+ dc31e39:	vmovups zmm1,ZMMWORD PTR [r10+0x80]
+ dc31e40:	vsubps zmm1,zmm1,ZMMWORD PTR [r9+0x80]
+ dc31e47:	vfmadd231ps zmm0,zmm1,zmm1
+ dc31e4d:	test   rcx,rcx
+ dc31e50:	je     dc31e6c <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_4acc.llvm.5544719081969295086+0x2cc>
+ dc31e52:	mov    esi,eax
+ dc31e54:	and    esi,0x7
+ dc31e57:	cmp    ecx,0x8
+ dc31e5a:	jae    dc31e9f <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_4acc.llvm.5544719081969295086+0x2ff>
+ dc31e5c:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c11c00]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc31e64:	xor    r10d,r10d
+ dc31e67:	jmp    dc31f94 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_4acc.llvm.5544719081969295086+0x3f4>
+ dc31e6c:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c11bf0]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc31e74:	jmp    dc320ea <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_4acc.llvm.5544719081969295086+0x54a>
+ dc31e79:	vxorps xmm0,xmm0,xmm0
+ dc31e7d:	mov    r8,rsi
+ dc31e80:	sub    r8,rax
+ dc31e83:	jae    dc31c09 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_4acc.llvm.5544719081969295086+0x69>
+ dc31e89:	lea    rcx,[rip+0x14ef748]        # f1215d8 <anon.729bde9a8a90d70c5a13f7e1e5563a8e.130.llvm.5544719081969295086+0x80>
+ dc31e90:	mov    rdi,rax
+ dc31e93:	mov    rdx,rsi
+ dc31e96:	vzeroupper 
+ dc31e99:	call   QWORD PTR [rip+0x159c0a1]        # f1cdf40 <_DYNAMIC+0x2b8>
+ dc31e9f:	and    eax,0x8
+ dc31ea2:	mov    r9,r8
+ dc31ea5:	shl    r9,0x6
+ dc31ea9:	lea    rcx,[rdi+r9*1]
+ dc31ead:	add    rcx,0x1c
+ dc31eb1:	add    r9,rdx
+ dc31eb4:	add    r9,0x1c
+ dc31eb8:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c11ba4]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc31ec0:	xor    r10d,r10d
+ dc31ec3:	data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+ dc31ed0:	vmovss xmm2,DWORD PTR [rcx+r10*4-0x1c]
+ dc31ed7:	vmovss xmm3,DWORD PTR [rcx+r10*4-0x18]
+ dc31ede:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x1c]
+ dc31ee5:	vmulss xmm2,xmm2,xmm2
+ dc31ee9:	vaddss xmm1,xmm1,xmm2
+ dc31eed:	vsubss xmm2,xmm3,DWORD PTR [r9+r10*4-0x18]
+ dc31ef4:	vmulss xmm2,xmm2,xmm2
+ dc31ef8:	vaddss xmm1,xmm1,xmm2
+ dc31efc:	vmovss xmm2,DWORD PTR [rcx+r10*4-0x14]
+ dc31f03:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x14]
+ dc31f0a:	vmulss xmm2,xmm2,xmm2
+ dc31f0e:	vaddss xmm1,xmm1,xmm2
+ dc31f12:	vmovss xmm2,DWORD PTR [rcx+r10*4-0x10]
+ dc31f19:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x10]
+ dc31f20:	vmulss xmm2,xmm2,xmm2
+ dc31f24:	vmovss xmm3,DWORD PTR [rcx+r10*4-0xc]
+ dc31f2b:	vsubss xmm3,xmm3,DWORD PTR [r9+r10*4-0xc]
+ dc31f32:	vaddss xmm1,xmm1,xmm2
+ dc31f36:	vmulss xmm2,xmm3,xmm3
+ dc31f3a:	vaddss xmm1,xmm1,xmm2
+ dc31f3e:	vmovss xmm2,DWORD PTR [rcx+r10*4-0x8]
+ dc31f45:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x8]
+ dc31f4c:	vmulss xmm2,xmm2,xmm2
+ dc31f50:	vaddss xmm1,xmm1,xmm2
+ dc31f54:	vmovss xmm2,DWORD PTR [rcx+r10*4-0x4]
+ dc31f5b:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x4]
+ dc31f62:	vmulss xmm2,xmm2,xmm2
+ dc31f66:	vaddss xmm1,xmm1,xmm2
+ dc31f6a:	vmovss xmm2,DWORD PTR [rcx+r10*4]
+ dc31f70:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4]
+ dc31f76:	add    r10,0x8
+ dc31f7a:	vmulss xmm2,xmm2,xmm2
+ dc31f7e:	vaddss xmm1,xmm1,xmm2
+ dc31f82:	cmp    rax,r10
+ dc31f85:	jne    dc31ed0 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_4acc.llvm.5544719081969295086+0x330>
+ dc31f8b:	test   rsi,rsi
+ dc31f8e:	je     dc320ea <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_4acc.llvm.5544719081969295086+0x54a>
+ dc31f94:	shl    r8,0x6
+ dc31f98:	lea    rax,[r8+r10*4]
+ dc31f9c:	add    rdx,rax
+ dc31f9f:	add    rdi,rax
+ dc31fa2:	xor    eax,eax
+ dc31fa4:	data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+ dc31fb0:	vmovss xmm2,DWORD PTR [rdi+rax*4]
+ dc31fb5:	vsubss xmm2,xmm2,DWORD PTR [rdx+rax*4]
+ dc31fba:	vmulss xmm2,xmm2,xmm2
+ dc31fbe:	vaddss xmm1,xmm1,xmm2
+ dc31fc2:	inc    rax
+ dc31fc5:	cmp    rsi,rax
+ dc31fc8:	jne    dc31fb0 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_4acc.llvm.5544719081969295086+0x410>
+ dc31fca:	jmp    dc320ea <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_4acc.llvm.5544719081969295086+0x54a>
+ dc31fcf:	movabs rsi,0x1ffffffffffffff8
+ dc31fd9:	and    r8,rsi
+ dc31fdc:	lea    rsi,[rdi+rax*1]
+ dc31fe0:	add    rsi,0x1c
+ dc31fe4:	lea    r9,[rdx+rax*1]
+ dc31fe8:	add    r9,0x1c
+ dc31fec:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c11a70]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc31ff4:	xor    r10d,r10d
+ dc31ff7:	nop    WORD PTR [rax+rax*1+0x0]
+ dc32000:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x1c]
+ dc32007:	vmovss xmm3,DWORD PTR [rsi+r10*4-0x18]
+ dc3200e:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x1c]
+ dc32015:	vmulss xmm2,xmm2,xmm2
+ dc32019:	vaddss xmm1,xmm1,xmm2
+ dc3201d:	vsubss xmm2,xmm3,DWORD PTR [r9+r10*4-0x18]
+ dc32024:	vmulss xmm2,xmm2,xmm2
+ dc32028:	vaddss xmm1,xmm1,xmm2
+ dc3202c:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x14]
+ dc32033:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x14]
+ dc3203a:	vmulss xmm2,xmm2,xmm2
+ dc3203e:	vaddss xmm1,xmm1,xmm2
+ dc32042:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x10]
+ dc32049:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x10]
+ dc32050:	vmulss xmm2,xmm2,xmm2
+ dc32054:	vmovss xmm3,DWORD PTR [rsi+r10*4-0xc]
+ dc3205b:	vsubss xmm3,xmm3,DWORD PTR [r9+r10*4-0xc]
+ dc32062:	vaddss xmm1,xmm1,xmm2
+ dc32066:	vmulss xmm2,xmm3,xmm3
+ dc3206a:	vaddss xmm1,xmm1,xmm2
+ dc3206e:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x8]
+ dc32075:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x8]
+ dc3207c:	vmulss xmm2,xmm2,xmm2
+ dc32080:	vaddss xmm1,xmm1,xmm2
+ dc32084:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x4]
+ dc3208b:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x4]
+ dc32092:	vmulss xmm2,xmm2,xmm2
+ dc32096:	vaddss xmm1,xmm1,xmm2
+ dc3209a:	vmovss xmm2,DWORD PTR [rsi+r10*4]
+ dc320a0:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4]
+ dc320a6:	add    r10,0x8
+ dc320aa:	vmulss xmm2,xmm2,xmm2
+ dc320ae:	vaddss xmm1,xmm1,xmm2
+ dc320b2:	cmp    r8,r10
+ dc320b5:	jne    dc32000 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_4acc.llvm.5544719081969295086+0x460>
+ dc320bb:	test   rcx,rcx
+ dc320be:	je     dc320ea <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_4acc.llvm.5544719081969295086+0x54a>
+ dc320c0:	lea    rax,[rax+r10*4]
+ dc320c4:	add    rdx,rax
+ dc320c7:	add    rdi,rax
+ dc320ca:	xor    eax,eax
+ dc320cc:	nop    DWORD PTR [rax+0x0]
+ dc320d0:	vmovss xmm2,DWORD PTR [rdi+rax*4]
+ dc320d5:	vsubss xmm2,xmm2,DWORD PTR [rdx+rax*4]
+ dc320da:	vmulss xmm2,xmm2,xmm2
+ dc320de:	vaddss xmm1,xmm1,xmm2
+ dc320e2:	inc    rax
+ dc320e5:	cmp    rcx,rax
+ dc320e8:	jne    dc320d0 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_4acc.llvm.5544719081969295086+0x530>
+ dc320ea:	vextractf64x4 ymm2,zmm0,0x1
+ dc320f1:	vaddps ymm0,ymm0,ymm2
+ dc320f5:	vextractf128 xmm2,ymm0,0x1
+ dc320fb:	vaddps xmm0,xmm0,xmm2
+ dc320ff:	vshufpd xmm2,xmm0,xmm0,0x1
+ dc32104:	vaddps xmm0,xmm0,xmm2
+ dc32108:	vmovshdup xmm2,xmm0
+ dc3210c:	vaddss xmm0,xmm0,xmm2
+ dc32110:	vaddss xmm0,xmm1,xmm0
+ dc32114:	pop    rbx
+ dc32115:	vzeroupper 
+ dc32118:	ret    
+ dc32119:	lea    r8,[rip+0x14ef4d0]        # f1215f0 <anon.729bde9a8a90d70c5a13f7e1e5563a8e.130.llvm.5544719081969295086+0x98>
+ dc32120:	mov    rdi,rax
+ dc32123:	mov    rsi,rcx
+ dc32126:	mov    rdx,rcx
+ dc32129:	mov    rcx,r8
+ dc3212c:	vzeroupper 
+ dc3212f:	call   QWORD PTR [rip+0x159be0b]        # f1cdf40 <_DYNAMIC+0x2b8>
+
+
+driver:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000dc21080 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8>:
+ dc21080:	push   rax
+ dc21081:	cmp    rcx,rsi
+ dc21084:	mov    rax,rsi
+ dc21087:	cmovb  rax,rcx
+ dc2108b:	mov    r8,rax
+ dc2108e:	shr    r8,0x4
+ dc21092:	cmp    rax,0x40
+ dc21096:	jae    dc21128 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0xa8>
+ dc2109c:	and    eax,0x30
+ dc2109f:	test   r8,r8
+ dc210a2:	je     dc21218 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0x198>
+ dc210a8:	shl    r8,0x6
+ dc210ac:	vxorps xmm0,xmm0,xmm0
+ dc210b0:	xor    r9d,r9d
+ dc210b3:	data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+ dc210c0:	vmovups zmm1,ZMMWORD PTR [rdi+r9*1]
+ dc210c7:	vsubps zmm1,zmm1,ZMMWORD PTR [rdx+r9*1]
+ dc210ce:	vfmadd231ps zmm0,zmm1,zmm1
+ dc210d4:	add    r9,0x40
+ dc210d8:	cmp    r8,r9
+ dc210db:	jne    dc210c0 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0x40>
+ dc210dd:	mov    r8,rsi
+ dc210e0:	sub    r8,rax
+ dc210e3:	jb     dc21228 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0x1a8>
+ dc210e9:	mov    rsi,rcx
+ dc210ec:	sub    rsi,rax
+ dc210ef:	jb     dc215a9 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0x529>
+ dc210f5:	cmp    rsi,r8
+ dc210f8:	cmovb  r8,rsi
+ dc210fc:	test   r8,r8
+ dc210ff:	je     dc2132e <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0x2ae>
+ dc21105:	shl    eax,0x2
+ dc21108:	mov    ecx,r8d
+ dc2110b:	and    ecx,0x7
+ dc2110e:	cmp    r8,0x8
+ dc21112:	jae    dc2145f <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0x3df>
+ dc21118:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c22944]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc21120:	xor    r10d,r10d
+ dc21123:	jmp    dc21550 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0x4d0>
+ dc21128:	mov    ecx,eax
+ dc2112a:	and    ecx,0xf
+ dc2112d:	mov    esi,r8d
+ dc21130:	and    esi,0x7
+ dc21133:	mov    r9,rax
+ dc21136:	shr    r9,0x7
+ dc2113a:	je     dc2123e <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0x1be>
+ dc21140:	shl    r9,0x9
+ dc21144:	vxorps xmm0,xmm0,xmm0
+ dc21148:	xor    r10d,r10d
+ dc2114b:	nop    DWORD PTR [rax+rax*1+0x0]
+ dc21150:	vmovups zmm1,ZMMWORD PTR [rdi+r10*1]
+ dc21157:	vmovups zmm2,ZMMWORD PTR [rdi+r10*1+0x40]
+ dc2115f:	vmovups zmm3,ZMMWORD PTR [rdi+r10*1+0x80]
+ dc21167:	vmovups zmm4,ZMMWORD PTR [rdi+r10*1+0xc0]
+ dc2116f:	vsubps zmm1,zmm1,ZMMWORD PTR [rdx+r10*1]
+ dc21176:	vfmadd213ps zmm1,zmm1,zmm0
+ dc2117c:	vsubps zmm0,zmm2,ZMMWORD PTR [rdx+r10*1+0x40]
+ dc21184:	vfmadd213ps zmm0,zmm0,zmm1
+ dc2118a:	vsubps zmm1,zmm3,ZMMWORD PTR [rdx+r10*1+0x80]
+ dc21192:	vsubps zmm2,zmm4,ZMMWORD PTR [rdx+r10*1+0xc0]
+ dc2119a:	vfmadd213ps zmm1,zmm1,zmm0
+ dc211a0:	vmovups zmm0,ZMMWORD PTR [rdi+r10*1+0x100]
+ dc211a8:	vsubps zmm0,zmm0,ZMMWORD PTR [rdx+r10*1+0x100]
+ dc211b0:	vfmadd213ps zmm2,zmm2,zmm1
+ dc211b6:	vmovups zmm1,ZMMWORD PTR [rdi+r10*1+0x140]
+ dc211be:	vsubps zmm1,zmm1,ZMMWORD PTR [rdx+r10*1+0x140]
+ dc211c6:	vfmadd213ps zmm0,zmm0,zmm2
+ dc211cc:	vmovups zmm2,ZMMWORD PTR [rdi+r10*1+0x180]
+ dc211d4:	vsubps zmm2,zmm2,ZMMWORD PTR [rdx+r10*1+0x180]
+ dc211dc:	vfmadd213ps zmm1,zmm1,zmm0
+ dc211e2:	vmovups zmm0,ZMMWORD PTR [rdi+r10*1+0x1c0]
+ dc211ea:	vsubps zmm0,zmm0,ZMMWORD PTR [rdx+r10*1+0x1c0]
+ dc211f2:	vfmadd213ps zmm2,zmm2,zmm1
+ dc211f8:	vfmadd213ps zmm0,zmm0,zmm2
+ dc211fe:	add    r10,0x200
+ dc21205:	cmp    r9,r10
+ dc21208:	jne    dc21150 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0xd0>
+ dc2120e:	test   rsi,rsi
+ dc21211:	jne    dc2124b <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0x1cb>
+ dc21213:	jmp    dc2130f <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0x28f>
+ dc21218:	vxorps xmm0,xmm0,xmm0
+ dc2121c:	mov    r8,rsi
+ dc2121f:	sub    r8,rax
+ dc21222:	jae    dc210e9 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0x69>
+ dc21228:	lea    rcx,[rip+0x14ff631]        # f120860 <anon.8f39019a7ab5a1f1da1de76780972dc3.32.llvm.12652696100524435758+0xb0>
+ dc2122f:	mov    rdi,rax
+ dc21232:	mov    rdx,rsi
+ dc21235:	vzeroupper 
+ dc21238:	call   QWORD PTR [rip+0x15acd02]        # f1cdf40 <_DYNAMIC+0x2b8>
+ dc2123e:	vxorps xmm0,xmm0,xmm0
+ dc21242:	test   rsi,rsi
+ dc21245:	je     dc2130f <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0x28f>
+ dc2124b:	movabs r9,0x1fffffffffffff8
+ dc21255:	and    r9,r8
+ dc21258:	shl    r9,0x6
+ dc2125c:	lea    r10,[rdi+r9*1]
+ dc21260:	add    r9,rdx
+ dc21263:	vmovups zmm1,ZMMWORD PTR [r10]
+ dc21269:	vsubps zmm1,zmm1,ZMMWORD PTR [r9]
+ dc2126f:	vfmadd231ps zmm0,zmm1,zmm1
+ dc21275:	cmp    esi,0x1
+ dc21278:	je     dc2130f <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0x28f>
+ dc2127e:	vmovups zmm1,ZMMWORD PTR [r10+0x40]
+ dc21285:	vsubps zmm1,zmm1,ZMMWORD PTR [r9+0x40]
+ dc2128c:	vfmadd231ps zmm0,zmm1,zmm1
+ dc21292:	cmp    esi,0x3
+ dc21295:	jb     dc2130f <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0x28f>
+ dc21297:	vmovups zmm1,ZMMWORD PTR [r10+0x80]
+ dc2129e:	vsubps zmm1,zmm1,ZMMWORD PTR [r9+0x80]
+ dc212a5:	vfmadd231ps zmm0,zmm1,zmm1
+ dc212ab:	cmp    esi,0x3
+ dc212ae:	je     dc2130f <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0x28f>
+ dc212b0:	vmovups zmm1,ZMMWORD PTR [r10+0xc0]
+ dc212b7:	vsubps zmm1,zmm1,ZMMWORD PTR [r9+0xc0]
+ dc212be:	vfmadd231ps zmm0,zmm1,zmm1
+ dc212c4:	cmp    esi,0x5
+ dc212c7:	jb     dc2130f <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0x28f>
+ dc212c9:	vmovups zmm1,ZMMWORD PTR [r10+0x100]
+ dc212d0:	vsubps zmm1,zmm1,ZMMWORD PTR [r9+0x100]
+ dc212d7:	vfmadd231ps zmm0,zmm1,zmm1
+ dc212dd:	cmp    esi,0x5
+ dc212e0:	je     dc2130f <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0x28f>
+ dc212e2:	vmovups zmm1,ZMMWORD PTR [r10+0x140]
+ dc212e9:	vsubps zmm1,zmm1,ZMMWORD PTR [r9+0x140]
+ dc212f0:	vfmadd231ps zmm0,zmm1,zmm1
+ dc212f6:	cmp    esi,0x7
+ dc212f9:	jne    dc2130f <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0x28f>
+ dc212fb:	vmovups zmm1,ZMMWORD PTR [r10+0x180]
+ dc21302:	vsubps zmm1,zmm1,ZMMWORD PTR [r9+0x180]
+ dc21309:	vfmadd231ps zmm0,zmm1,zmm1
+ dc2130f:	test   rcx,rcx
+ dc21312:	je     dc2132e <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0x2ae>
+ dc21314:	mov    esi,eax
+ dc21316:	and    esi,0x7
+ dc21319:	cmp    ecx,0x8
+ dc2131c:	jae    dc2133b <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0x2bb>
+ dc2131e:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c2273e]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc21326:	xor    r10d,r10d
+ dc21329:	jmp    dc21424 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0x3a4>
+ dc2132e:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c2272e]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc21336:	jmp    dc2157a <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0x4fa>
+ dc2133b:	and    eax,0x8
+ dc2133e:	mov    r9,r8
+ dc21341:	shl    r9,0x6
+ dc21345:	lea    rcx,[rdi+r9*1]
+ dc21349:	add    rcx,0x1c
+ dc2134d:	add    r9,rdx
+ dc21350:	add    r9,0x1c
+ dc21354:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c22708]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc2135c:	xor    r10d,r10d
+ dc2135f:	nop
+ dc21360:	vmovss xmm2,DWORD PTR [rcx+r10*4-0x1c]
+ dc21367:	vmovss xmm3,DWORD PTR [rcx+r10*4-0x18]
+ dc2136e:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x1c]
+ dc21375:	vmulss xmm2,xmm2,xmm2
+ dc21379:	vaddss xmm1,xmm1,xmm2
+ dc2137d:	vsubss xmm2,xmm3,DWORD PTR [r9+r10*4-0x18]
+ dc21384:	vmulss xmm2,xmm2,xmm2
+ dc21388:	vaddss xmm1,xmm1,xmm2
+ dc2138c:	vmovss xmm2,DWORD PTR [rcx+r10*4-0x14]
+ dc21393:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x14]
+ dc2139a:	vmulss xmm2,xmm2,xmm2
+ dc2139e:	vaddss xmm1,xmm1,xmm2
+ dc213a2:	vmovss xmm2,DWORD PTR [rcx+r10*4-0x10]
+ dc213a9:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x10]
+ dc213b0:	vmulss xmm2,xmm2,xmm2
+ dc213b4:	vmovss xmm3,DWORD PTR [rcx+r10*4-0xc]
+ dc213bb:	vsubss xmm3,xmm3,DWORD PTR [r9+r10*4-0xc]
+ dc213c2:	vaddss xmm1,xmm1,xmm2
+ dc213c6:	vmulss xmm2,xmm3,xmm3
+ dc213ca:	vaddss xmm1,xmm1,xmm2
+ dc213ce:	vmovss xmm2,DWORD PTR [rcx+r10*4-0x8]
+ dc213d5:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x8]
+ dc213dc:	vmulss xmm2,xmm2,xmm2
+ dc213e0:	vaddss xmm1,xmm1,xmm2
+ dc213e4:	vmovss xmm2,DWORD PTR [rcx+r10*4-0x4]
+ dc213eb:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x4]
+ dc213f2:	vmulss xmm2,xmm2,xmm2
+ dc213f6:	vaddss xmm1,xmm1,xmm2
+ dc213fa:	vmovss xmm2,DWORD PTR [rcx+r10*4]
+ dc21400:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4]
+ dc21406:	add    r10,0x8
+ dc2140a:	vmulss xmm2,xmm2,xmm2
+ dc2140e:	vaddss xmm1,xmm1,xmm2
+ dc21412:	cmp    rax,r10
+ dc21415:	jne    dc21360 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0x2e0>
+ dc2141b:	test   rsi,rsi
+ dc2141e:	je     dc2157a <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0x4fa>
+ dc21424:	shl    r8,0x6
+ dc21428:	lea    rax,[r8+r10*4]
+ dc2142c:	add    rdx,rax
+ dc2142f:	add    rdi,rax
+ dc21432:	xor    eax,eax
+ dc21434:	data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+ dc21440:	vmovss xmm2,DWORD PTR [rdi+rax*4]
+ dc21445:	vsubss xmm2,xmm2,DWORD PTR [rdx+rax*4]
+ dc2144a:	vmulss xmm2,xmm2,xmm2
+ dc2144e:	vaddss xmm1,xmm1,xmm2
+ dc21452:	inc    rax
+ dc21455:	cmp    rsi,rax
+ dc21458:	jne    dc21440 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0x3c0>
+ dc2145a:	jmp    dc2157a <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0x4fa>
+ dc2145f:	movabs rsi,0x1ffffffffffffff8
+ dc21469:	and    r8,rsi
+ dc2146c:	lea    rsi,[rdi+rax*1]
+ dc21470:	add    rsi,0x1c
+ dc21474:	lea    r9,[rdx+rax*1]
+ dc21478:	add    r9,0x1c
+ dc2147c:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c225e0]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc21484:	xor    r10d,r10d
+ dc21487:	nop    WORD PTR [rax+rax*1+0x0]
+ dc21490:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x1c]
+ dc21497:	vmovss xmm3,DWORD PTR [rsi+r10*4-0x18]
+ dc2149e:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x1c]
+ dc214a5:	vmulss xmm2,xmm2,xmm2
+ dc214a9:	vaddss xmm1,xmm1,xmm2
+ dc214ad:	vsubss xmm2,xmm3,DWORD PTR [r9+r10*4-0x18]
+ dc214b4:	vmulss xmm2,xmm2,xmm2
+ dc214b8:	vaddss xmm1,xmm1,xmm2
+ dc214bc:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x14]
+ dc214c3:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x14]
+ dc214ca:	vmulss xmm2,xmm2,xmm2
+ dc214ce:	vaddss xmm1,xmm1,xmm2
+ dc214d2:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x10]
+ dc214d9:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x10]
+ dc214e0:	vmulss xmm2,xmm2,xmm2
+ dc214e4:	vmovss xmm3,DWORD PTR [rsi+r10*4-0xc]
+ dc214eb:	vsubss xmm3,xmm3,DWORD PTR [r9+r10*4-0xc]
+ dc214f2:	vaddss xmm1,xmm1,xmm2
+ dc214f6:	vmulss xmm2,xmm3,xmm3
+ dc214fa:	vaddss xmm1,xmm1,xmm2
+ dc214fe:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x8]
+ dc21505:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x8]
+ dc2150c:	vmulss xmm2,xmm2,xmm2
+ dc21510:	vaddss xmm1,xmm1,xmm2
+ dc21514:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x4]
+ dc2151b:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x4]
+ dc21522:	vmulss xmm2,xmm2,xmm2
+ dc21526:	vaddss xmm1,xmm1,xmm2
+ dc2152a:	vmovss xmm2,DWORD PTR [rsi+r10*4]
+ dc21530:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4]
+ dc21536:	add    r10,0x8
+ dc2153a:	vmulss xmm2,xmm2,xmm2
+ dc2153e:	vaddss xmm1,xmm1,xmm2
+ dc21542:	cmp    r8,r10
+ dc21545:	jne    dc21490 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0x410>
+ dc2154b:	test   rcx,rcx
+ dc2154e:	je     dc2157a <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0x4fa>
+ dc21550:	lea    rax,[rax+r10*4]
+ dc21554:	add    rdx,rax
+ dc21557:	add    rdi,rax
+ dc2155a:	xor    eax,eax
+ dc2155c:	nop    DWORD PTR [rax+0x0]
+ dc21560:	vmovss xmm2,DWORD PTR [rdi+rax*4]
+ dc21565:	vsubss xmm2,xmm2,DWORD PTR [rdx+rax*4]
+ dc2156a:	vmulss xmm2,xmm2,xmm2
+ dc2156e:	vaddss xmm1,xmm1,xmm2
+ dc21572:	inc    rax
+ dc21575:	cmp    rcx,rax
+ dc21578:	jne    dc21560 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a1u8+0x4e0>
+ dc2157a:	vextractf64x4 ymm2,zmm0,0x1
+ dc21581:	vaddps ymm0,ymm0,ymm2
+ dc21585:	vextractf128 xmm2,ymm0,0x1
+ dc2158b:	vaddps xmm0,xmm0,xmm2
+ dc2158f:	vshufpd xmm2,xmm0,xmm0,0x1
+ dc21594:	vaddps xmm0,xmm0,xmm2
+ dc21598:	vmovshdup xmm2,xmm0
+ dc2159c:	vaddss xmm0,xmm0,xmm2
+ dc215a0:	vaddss xmm0,xmm1,xmm0
+ dc215a4:	pop    rax
+ dc215a5:	vzeroupper 
+ dc215a8:	ret    
+ dc215a9:	lea    r8,[rip+0x14ff2c8]        # f120878 <anon.8f39019a7ab5a1f1da1de76780972dc3.32.llvm.12652696100524435758+0xc8>
+ dc215b0:	mov    rdi,rax
+ dc215b3:	mov    rsi,rcx
+ dc215b6:	mov    rdx,rcx
+ dc215b9:	mov    rcx,r8
+ dc215bc:	vzeroupper 
+ dc215bf:	call   QWORD PTR [rip+0x15ac97b]        # f1cdf40 <_DYNAMIC+0x2b8>
+
+
+driver:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000dc215d0 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8>:
+ dc215d0:	push   rax
+ dc215d1:	cmp    rcx,rsi
+ dc215d4:	mov    rax,rsi
+ dc215d7:	cmovb  rax,rcx
+ dc215db:	mov    r8,rax
+ dc215de:	shr    r8,0x4
+ dc215e2:	cmp    rax,0x40
+ dc215e6:	jae    dc21678 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0xa8>
+ dc215ec:	and    eax,0x30
+ dc215ef:	test   r8,r8
+ dc215f2:	je     dc21768 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0x198>
+ dc215f8:	shl    r8,0x6
+ dc215fc:	vxorps xmm0,xmm0,xmm0
+ dc21600:	xor    r9d,r9d
+ dc21603:	data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+ dc21610:	vmovups zmm1,ZMMWORD PTR [rdi+r9*1]
+ dc21617:	vsubps zmm1,zmm1,ZMMWORD PTR [rdx+r9*1]
+ dc2161e:	vfmadd231ps zmm0,zmm1,zmm1
+ dc21624:	add    r9,0x40
+ dc21628:	cmp    r8,r9
+ dc2162b:	jne    dc21610 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0x40>
+ dc2162d:	mov    r8,rsi
+ dc21630:	sub    r8,rax
+ dc21633:	jb     dc21778 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0x1a8>
+ dc21639:	mov    rsi,rcx
+ dc2163c:	sub    rsi,rax
+ dc2163f:	jb     dc21b1f <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0x54f>
+ dc21645:	cmp    rsi,r8
+ dc21648:	cmovb  r8,rsi
+ dc2164c:	test   r8,r8
+ dc2164f:	je     dc21861 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0x291>
+ dc21655:	shl    eax,0x2
+ dc21658:	mov    ecx,r8d
+ dc2165b:	and    ecx,0x7
+ dc2165e:	cmp    r8,0x8
+ dc21662:	jae    dc2199f <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0x3cf>
+ dc21668:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c223f4]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc21670:	xor    r10d,r10d
+ dc21673:	jmp    dc21a90 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0x4c0>
+ dc21678:	mov    ecx,eax
+ dc2167a:	and    ecx,0xf
+ dc2167d:	mov    esi,r8d
+ dc21680:	and    esi,0x7
+ dc21683:	mov    r9,rax
+ dc21686:	shr    r9,0x7
+ dc2168a:	je     dc2178e <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0x1be>
+ dc21690:	shl    r9,0x9
+ dc21694:	vxorps xmm1,xmm1,xmm1
+ dc21698:	xor    r10d,r10d
+ dc2169b:	vxorps xmm0,xmm0,xmm0
+ dc2169f:	nop
+ dc216a0:	vmovups zmm2,ZMMWORD PTR [rdi+r10*1]
+ dc216a7:	vmovups zmm3,ZMMWORD PTR [rdi+r10*1+0x40]
+ dc216af:	vmovups zmm4,ZMMWORD PTR [rdi+r10*1+0x80]
+ dc216b7:	vmovups zmm5,ZMMWORD PTR [rdi+r10*1+0xc0]
+ dc216bf:	vsubps zmm2,zmm2,ZMMWORD PTR [rdx+r10*1]
+ dc216c6:	vfmadd213ps zmm2,zmm2,zmm0
+ dc216cc:	vsubps zmm0,zmm3,ZMMWORD PTR [rdx+r10*1+0x40]
+ dc216d4:	vfmadd213ps zmm0,zmm0,zmm1
+ dc216da:	vsubps zmm1,zmm4,ZMMWORD PTR [rdx+r10*1+0x80]
+ dc216e2:	vsubps zmm3,zmm5,ZMMWORD PTR [rdx+r10*1+0xc0]
+ dc216ea:	vfmadd213ps zmm1,zmm1,zmm2
+ dc216f0:	vmovups zmm2,ZMMWORD PTR [rdi+r10*1+0x100]
+ dc216f8:	vsubps zmm2,zmm2,ZMMWORD PTR [rdx+r10*1+0x100]
+ dc21700:	vfmadd213ps zmm3,zmm3,zmm0
+ dc21706:	vmovups zmm0,ZMMWORD PTR [rdi+r10*1+0x140]
+ dc2170e:	vsubps zmm4,zmm0,ZMMWORD PTR [rdx+r10*1+0x140]
+ dc21716:	vfmadd213ps zmm2,zmm2,zmm1
+ dc2171c:	vmovups zmm0,ZMMWORD PTR [rdi+r10*1+0x180]
+ dc21724:	vsubps zmm0,zmm0,ZMMWORD PTR [rdx+r10*1+0x180]
+ dc2172c:	vfmadd213ps zmm4,zmm4,zmm3
+ dc21732:	vmovups zmm1,ZMMWORD PTR [rdi+r10*1+0x1c0]
+ dc2173a:	vsubps zmm1,zmm1,ZMMWORD PTR [rdx+r10*1+0x1c0]
+ dc21742:	vfmadd213ps zmm0,zmm0,zmm2
+ dc21748:	vfmadd213ps zmm1,zmm1,zmm4
+ dc2174e:	add    r10,0x200
+ dc21755:	cmp    r9,r10
+ dc21758:	jne    dc216a0 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0xd0>
+ dc2175e:	test   rsi,rsi
+ dc21761:	jne    dc2179f <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0x1cf>
+ dc21763:	jmp    dc2183c <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0x26c>
+ dc21768:	vxorps xmm0,xmm0,xmm0
+ dc2176c:	mov    r8,rsi
+ dc2176f:	sub    r8,rax
+ dc21772:	jae    dc21639 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0x69>
+ dc21778:	lea    rcx,[rip+0x14ff0e1]        # f120860 <anon.8f39019a7ab5a1f1da1de76780972dc3.32.llvm.12652696100524435758+0xb0>
+ dc2177f:	mov    rdi,rax
+ dc21782:	mov    rdx,rsi
+ dc21785:	vzeroupper 
+ dc21788:	call   QWORD PTR [rip+0x15ac7b2]        # f1cdf40 <_DYNAMIC+0x2b8>
+ dc2178e:	vxorps xmm1,xmm1,xmm1
+ dc21792:	vxorps xmm0,xmm0,xmm0
+ dc21796:	test   rsi,rsi
+ dc21799:	je     dc2183c <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0x26c>
+ dc2179f:	movabs r9,0x1fffffffffffff8
+ dc217a9:	and    r9,r8
+ dc217ac:	shl    r9,0x6
+ dc217b0:	lea    r10,[rdi+r9*1]
+ dc217b4:	add    r9,rdx
+ dc217b7:	vmovups zmm2,ZMMWORD PTR [r10]
+ dc217bd:	vsubps zmm2,zmm2,ZMMWORD PTR [r9]
+ dc217c3:	vfmadd231ps zmm0,zmm2,zmm2
+ dc217c9:	cmp    esi,0x1
+ dc217cc:	je     dc2183c <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0x26c>
+ dc217ce:	vmovups zmm2,ZMMWORD PTR [r10+0x40]
+ dc217d5:	vsubps zmm2,zmm2,ZMMWORD PTR [r9+0x40]
+ dc217dc:	vfmadd231ps zmm1,zmm2,zmm2
+ dc217e2:	cmp    esi,0x3
+ dc217e5:	jb     dc2183c <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0x26c>
+ dc217e7:	vmovups zmm2,ZMMWORD PTR [r10+0x80]
+ dc217ee:	vsubps zmm2,zmm2,ZMMWORD PTR [r9+0x80]
+ dc217f5:	vfmadd231ps zmm0,zmm2,zmm2
+ dc217fb:	cmp    esi,0x3
+ dc217fe:	je     dc2183c <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0x26c>
+ dc21800:	vmovups zmm2,ZMMWORD PTR [r10+0xc0]
+ dc21807:	vsubps zmm2,zmm2,ZMMWORD PTR [r9+0xc0]
+ dc2180e:	vfmadd213ps zmm2,zmm2,zmm1
+ dc21814:	cmp    esi,0x5
+ dc21817:	jb     dc21836 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0x266>
+ dc21819:	vmovups zmm1,ZMMWORD PTR [r10+0x100]
+ dc21820:	vsubps zmm1,zmm1,ZMMWORD PTR [r9+0x100]
+ dc21827:	vfmadd231ps zmm0,zmm1,zmm1
+ dc2182d:	cmp    esi,0x5
+ dc21830:	jne    dc21ae9 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0x519>
+ dc21836:	vmovaps zmm1,zmm2
+ dc2183c:	vaddps zmm0,zmm1,zmm0
+ dc21842:	test   rcx,rcx
+ dc21845:	je     dc21861 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0x291>
+ dc21847:	mov    esi,eax
+ dc21849:	and    esi,0x7
+ dc2184c:	cmp    ecx,0x8
+ dc2184f:	jae    dc2186e <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0x29e>
+ dc21851:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c2220b]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc21859:	xor    r10d,r10d
+ dc2185c:	jmp    dc21964 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0x394>
+ dc21861:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c221fb]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc21869:	jmp    dc21aba <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0x4ea>
+ dc2186e:	and    eax,0x8
+ dc21871:	mov    r9,r8
+ dc21874:	shl    r9,0x6
+ dc21878:	lea    rcx,[rdi+r9*1]
+ dc2187c:	add    rcx,0x1c
+ dc21880:	add    r9,rdx
+ dc21883:	add    r9,0x1c
+ dc21887:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c221d5]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc2188f:	xor    r10d,r10d
+ dc21892:	data16 data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+ dc218a0:	vmovss xmm2,DWORD PTR [rcx+r10*4-0x1c]
+ dc218a7:	vmovss xmm3,DWORD PTR [rcx+r10*4-0x18]
+ dc218ae:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x1c]
+ dc218b5:	vmulss xmm2,xmm2,xmm2
+ dc218b9:	vaddss xmm1,xmm1,xmm2
+ dc218bd:	vsubss xmm2,xmm3,DWORD PTR [r9+r10*4-0x18]
+ dc218c4:	vmulss xmm2,xmm2,xmm2
+ dc218c8:	vaddss xmm1,xmm1,xmm2
+ dc218cc:	vmovss xmm2,DWORD PTR [rcx+r10*4-0x14]
+ dc218d3:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x14]
+ dc218da:	vmulss xmm2,xmm2,xmm2
+ dc218de:	vaddss xmm1,xmm1,xmm2
+ dc218e2:	vmovss xmm2,DWORD PTR [rcx+r10*4-0x10]
+ dc218e9:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x10]
+ dc218f0:	vmulss xmm2,xmm2,xmm2
+ dc218f4:	vmovss xmm3,DWORD PTR [rcx+r10*4-0xc]
+ dc218fb:	vsubss xmm3,xmm3,DWORD PTR [r9+r10*4-0xc]
+ dc21902:	vaddss xmm1,xmm1,xmm2
+ dc21906:	vmulss xmm2,xmm3,xmm3
+ dc2190a:	vaddss xmm1,xmm1,xmm2
+ dc2190e:	vmovss xmm2,DWORD PTR [rcx+r10*4-0x8]
+ dc21915:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x8]
+ dc2191c:	vmulss xmm2,xmm2,xmm2
+ dc21920:	vaddss xmm1,xmm1,xmm2
+ dc21924:	vmovss xmm2,DWORD PTR [rcx+r10*4-0x4]
+ dc2192b:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x4]
+ dc21932:	vmulss xmm2,xmm2,xmm2
+ dc21936:	vaddss xmm1,xmm1,xmm2
+ dc2193a:	vmovss xmm2,DWORD PTR [rcx+r10*4]
+ dc21940:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4]
+ dc21946:	add    r10,0x8
+ dc2194a:	vmulss xmm2,xmm2,xmm2
+ dc2194e:	vaddss xmm1,xmm1,xmm2
+ dc21952:	cmp    rax,r10
+ dc21955:	jne    dc218a0 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0x2d0>
+ dc2195b:	test   rsi,rsi
+ dc2195e:	je     dc21aba <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0x4ea>
+ dc21964:	shl    r8,0x6
+ dc21968:	lea    rax,[r8+r10*4]
+ dc2196c:	add    rdx,rax
+ dc2196f:	add    rdi,rax
+ dc21972:	xor    eax,eax
+ dc21974:	data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+ dc21980:	vmovss xmm2,DWORD PTR [rdi+rax*4]
+ dc21985:	vsubss xmm2,xmm2,DWORD PTR [rdx+rax*4]
+ dc2198a:	vmulss xmm2,xmm2,xmm2
+ dc2198e:	vaddss xmm1,xmm1,xmm2
+ dc21992:	inc    rax
+ dc21995:	cmp    rsi,rax
+ dc21998:	jne    dc21980 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0x3b0>
+ dc2199a:	jmp    dc21aba <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0x4ea>
+ dc2199f:	movabs rsi,0x1ffffffffffffff8
+ dc219a9:	and    r8,rsi
+ dc219ac:	lea    rsi,[rdi+rax*1]
+ dc219b0:	add    rsi,0x1c
+ dc219b4:	lea    r9,[rdx+rax*1]
+ dc219b8:	add    r9,0x1c
+ dc219bc:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c220a0]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc219c4:	xor    r10d,r10d
+ dc219c7:	nop    WORD PTR [rax+rax*1+0x0]
+ dc219d0:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x1c]
+ dc219d7:	vmovss xmm3,DWORD PTR [rsi+r10*4-0x18]
+ dc219de:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x1c]
+ dc219e5:	vmulss xmm2,xmm2,xmm2
+ dc219e9:	vaddss xmm1,xmm1,xmm2
+ dc219ed:	vsubss xmm2,xmm3,DWORD PTR [r9+r10*4-0x18]
+ dc219f4:	vmulss xmm2,xmm2,xmm2
+ dc219f8:	vaddss xmm1,xmm1,xmm2
+ dc219fc:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x14]
+ dc21a03:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x14]
+ dc21a0a:	vmulss xmm2,xmm2,xmm2
+ dc21a0e:	vaddss xmm1,xmm1,xmm2
+ dc21a12:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x10]
+ dc21a19:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x10]
+ dc21a20:	vmulss xmm2,xmm2,xmm2
+ dc21a24:	vmovss xmm3,DWORD PTR [rsi+r10*4-0xc]
+ dc21a2b:	vsubss xmm3,xmm3,DWORD PTR [r9+r10*4-0xc]
+ dc21a32:	vaddss xmm1,xmm1,xmm2
+ dc21a36:	vmulss xmm2,xmm3,xmm3
+ dc21a3a:	vaddss xmm1,xmm1,xmm2
+ dc21a3e:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x8]
+ dc21a45:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x8]
+ dc21a4c:	vmulss xmm2,xmm2,xmm2
+ dc21a50:	vaddss xmm1,xmm1,xmm2
+ dc21a54:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x4]
+ dc21a5b:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x4]
+ dc21a62:	vmulss xmm2,xmm2,xmm2
+ dc21a66:	vaddss xmm1,xmm1,xmm2
+ dc21a6a:	vmovss xmm2,DWORD PTR [rsi+r10*4]
+ dc21a70:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4]
+ dc21a76:	add    r10,0x8
+ dc21a7a:	vmulss xmm2,xmm2,xmm2
+ dc21a7e:	vaddss xmm1,xmm1,xmm2
+ dc21a82:	cmp    r8,r10
+ dc21a85:	jne    dc219d0 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0x400>
+ dc21a8b:	test   rcx,rcx
+ dc21a8e:	je     dc21aba <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0x4ea>
+ dc21a90:	lea    rax,[rax+r10*4]
+ dc21a94:	add    rdx,rax
+ dc21a97:	add    rdi,rax
+ dc21a9a:	xor    eax,eax
+ dc21a9c:	nop    DWORD PTR [rax+0x0]
+ dc21aa0:	vmovss xmm2,DWORD PTR [rdi+rax*4]
+ dc21aa5:	vsubss xmm2,xmm2,DWORD PTR [rdx+rax*4]
+ dc21aaa:	vmulss xmm2,xmm2,xmm2
+ dc21aae:	vaddss xmm1,xmm1,xmm2
+ dc21ab2:	inc    rax
+ dc21ab5:	cmp    rcx,rax
+ dc21ab8:	jne    dc21aa0 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0x4d0>
+ dc21aba:	vextractf64x4 ymm2,zmm0,0x1
+ dc21ac1:	vaddps ymm0,ymm0,ymm2
+ dc21ac5:	vextractf128 xmm2,ymm0,0x1
+ dc21acb:	vaddps xmm0,xmm0,xmm2
+ dc21acf:	vshufpd xmm2,xmm0,xmm0,0x1
+ dc21ad4:	vaddps xmm0,xmm0,xmm2
+ dc21ad8:	vmovshdup xmm2,xmm0
+ dc21adc:	vaddss xmm0,xmm0,xmm2
+ dc21ae0:	vaddss xmm0,xmm0,xmm1
+ dc21ae4:	pop    rax
+ dc21ae5:	vzeroupper 
+ dc21ae8:	ret    
+ dc21ae9:	vmovups zmm1,ZMMWORD PTR [r10+0x140]
+ dc21af0:	vsubps zmm1,zmm1,ZMMWORD PTR [r9+0x140]
+ dc21af7:	vfmadd213ps zmm1,zmm1,zmm2
+ dc21afd:	cmp    esi,0x7
+ dc21b00:	jne    dc2183c <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0x26c>
+ dc21b06:	vmovups zmm2,ZMMWORD PTR [r10+0x180]
+ dc21b0d:	vsubps zmm2,zmm2,ZMMWORD PTR [r9+0x180]
+ dc21b14:	vfmadd231ps zmm0,zmm2,zmm2
+ dc21b1a:	jmp    dc2183c <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a2u8+0x26c>
+ dc21b1f:	lea    r8,[rip+0x14fed52]        # f120878 <anon.8f39019a7ab5a1f1da1de76780972dc3.32.llvm.12652696100524435758+0xc8>
+ dc21b26:	mov    rdi,rax
+ dc21b29:	mov    rsi,rcx
+ dc21b2c:	mov    rdx,rcx
+ dc21b2f:	mov    rcx,r8
+ dc21b32:	vzeroupper 
+ dc21b35:	call   QWORD PTR [rip+0x15ac405]        # f1cdf40 <_DYNAMIC+0x2b8>
+
+
+driver:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000dc21b40 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8>:
+ dc21b40:	push   rax
+ dc21b41:	cmp    rcx,rsi
+ dc21b44:	mov    rax,rsi
+ dc21b47:	cmovb  rax,rcx
+ dc21b4b:	mov    r8,rax
+ dc21b4e:	shr    r8,0x4
+ dc21b52:	cmp    rax,0x40
+ dc21b56:	jae    dc21be8 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0xa8>
+ dc21b5c:	and    eax,0x30
+ dc21b5f:	test   r8,r8
+ dc21b62:	je     dc21d60 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x220>
+ dc21b68:	shl    r8,0x6
+ dc21b6c:	vxorps xmm0,xmm0,xmm0
+ dc21b70:	xor    r9d,r9d
+ dc21b73:	data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+ dc21b80:	vmovups zmm1,ZMMWORD PTR [rdi+r9*1]
+ dc21b87:	vsubps zmm1,zmm1,ZMMWORD PTR [rdx+r9*1]
+ dc21b8e:	vfmadd231ps zmm0,zmm1,zmm1
+ dc21b94:	add    r9,0x40
+ dc21b98:	cmp    r8,r9
+ dc21b9b:	jne    dc21b80 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x40>
+ dc21b9d:	mov    r8,rsi
+ dc21ba0:	sub    r8,rax
+ dc21ba3:	jb     dc21d70 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x230>
+ dc21ba9:	mov    rsi,rcx
+ dc21bac:	sub    rsi,rax
+ dc21baf:	jb     dc220dd <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x59d>
+ dc21bb5:	cmp    rsi,r8
+ dc21bb8:	cmovb  r8,rsi
+ dc21bbc:	test   r8,r8
+ dc21bbf:	je     dc21dd6 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x296>
+ dc21bc5:	shl    eax,0x2
+ dc21bc8:	mov    ecx,r8d
+ dc21bcb:	and    ecx,0x7
+ dc21bce:	cmp    r8,0x8
+ dc21bd2:	jae    dc21f0f <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x3cf>
+ dc21bd8:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c21e84]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc21be0:	xor    r10d,r10d
+ dc21be3:	jmp    dc22000 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x4c0>
+ dc21be8:	mov    ecx,eax
+ dc21bea:	and    ecx,0xf
+ dc21bed:	mov    esi,r8d
+ dc21bf0:	and    esi,0x7
+ dc21bf3:	mov    r9,rax
+ dc21bf6:	shr    r9,0x7
+ dc21bfa:	je     dc21d86 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x246>
+ dc21c00:	shl    r9,0x9
+ dc21c04:	vxorps xmm3,xmm3,xmm3
+ dc21c08:	xor    r10d,r10d
+ dc21c0b:	vxorps xmm0,xmm0,xmm0
+ dc21c0f:	vxorps xmm1,xmm1,xmm1
+ dc21c13:	vxorps xmm2,xmm2,xmm2
+ dc21c17:	nop    WORD PTR [rax+rax*1+0x0]
+ dc21c20:	vmovups zmm4,ZMMWORD PTR [rdi+r10*1]
+ dc21c27:	vmovups zmm5,ZMMWORD PTR [rdi+r10*1+0x40]
+ dc21c2f:	vmovups zmm6,ZMMWORD PTR [rdi+r10*1+0x80]
+ dc21c37:	vmovups zmm7,ZMMWORD PTR [rdi+r10*1+0xc0]
+ dc21c3f:	vsubps zmm4,zmm4,ZMMWORD PTR [rdx+r10*1]
+ dc21c46:	vfmadd213ps zmm4,zmm4,zmm2
+ dc21c4c:	vsubps zmm5,zmm5,ZMMWORD PTR [rdx+r10*1+0x40]
+ dc21c54:	vfmadd213ps zmm5,zmm5,zmm1
+ dc21c5a:	vsubps zmm6,zmm6,ZMMWORD PTR [rdx+r10*1+0x80]
+ dc21c62:	vsubps zmm7,zmm7,ZMMWORD PTR [rdx+r10*1+0xc0]
+ dc21c6a:	vfmadd213ps zmm6,zmm6,zmm0
+ dc21c70:	vmovups zmm0,ZMMWORD PTR [rdi+r10*1+0x100]
+ dc21c78:	vsubps zmm2,zmm0,ZMMWORD PTR [rdx+r10*1+0x100]
+ dc21c80:	vfmadd213ps zmm7,zmm7,zmm3
+ dc21c86:	vmovups zmm0,ZMMWORD PTR [rdi+r10*1+0x140]
+ dc21c8e:	vsubps zmm1,zmm0,ZMMWORD PTR [rdx+r10*1+0x140]
+ dc21c96:	vfmadd213ps zmm2,zmm2,zmm4
+ dc21c9c:	vmovups zmm0,ZMMWORD PTR [rdi+r10*1+0x180]
+ dc21ca4:	vsubps zmm0,zmm0,ZMMWORD PTR [rdx+r10*1+0x180]
+ dc21cac:	vfmadd213ps zmm1,zmm1,zmm5
+ dc21cb2:	vmovups zmm3,ZMMWORD PTR [rdi+r10*1+0x1c0]
+ dc21cba:	vsubps zmm3,zmm3,ZMMWORD PTR [rdx+r10*1+0x1c0]
+ dc21cc2:	vfmadd213ps zmm0,zmm0,zmm6
+ dc21cc8:	vfmadd213ps zmm3,zmm3,zmm7
+ dc21cce:	add    r10,0x200
+ dc21cd5:	cmp    r9,r10
+ dc21cd8:	jne    dc21c20 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0xe0>
+ dc21cde:	test   rsi,rsi
+ dc21ce1:	je     dc21d9f <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x25f>
+ dc21ce7:	movabs r9,0x1fffffffffffff8
+ dc21cf1:	and    r9,r8
+ dc21cf4:	shl    r9,0x6
+ dc21cf8:	lea    r10,[rdi+r9*1]
+ dc21cfc:	add    r9,rdx
+ dc21cff:	vmovups zmm4,ZMMWORD PTR [r10]
+ dc21d05:	vsubps zmm5,zmm4,ZMMWORD PTR [r9]
+ dc21d0b:	vfmadd213ps zmm5,zmm5,zmm2
+ dc21d11:	cmp    esi,0x1
+ dc21d14:	je     dc21d52 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x212>
+ dc21d16:	vmovups zmm2,ZMMWORD PTR [r10+0x40]
+ dc21d1d:	vsubps zmm6,zmm2,ZMMWORD PTR [r9+0x40]
+ dc21d24:	vfmadd213ps zmm6,zmm6,zmm1
+ dc21d2a:	cmp    esi,0x3
+ dc21d2d:	jb     dc21d4c <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x20c>
+ dc21d2f:	vmovups zmm1,ZMMWORD PTR [r10+0x80]
+ dc21d36:	vsubps zmm1,zmm1,ZMMWORD PTR [r9+0x80]
+ dc21d3d:	vfmadd231ps zmm0,zmm1,zmm1
+ dc21d43:	cmp    esi,0x3
+ dc21d46:	jne    dc22059 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x519>
+ dc21d4c:	vmovaps zmm1,zmm6
+ dc21d52:	vmovaps zmm4,zmm3
+ dc21d58:	vmovaps zmm2,zmm5
+ dc21d5e:	jmp    dc21da5 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x265>
+ dc21d60:	vxorps xmm0,xmm0,xmm0
+ dc21d64:	mov    r8,rsi
+ dc21d67:	sub    r8,rax
+ dc21d6a:	jae    dc21ba9 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x69>
+ dc21d70:	lea    rcx,[rip+0x14feae9]        # f120860 <anon.8f39019a7ab5a1f1da1de76780972dc3.32.llvm.12652696100524435758+0xb0>
+ dc21d77:	mov    rdi,rax
+ dc21d7a:	mov    rdx,rsi
+ dc21d7d:	vzeroupper 
+ dc21d80:	call   QWORD PTR [rip+0x15ac1ba]        # f1cdf40 <_DYNAMIC+0x2b8>
+ dc21d86:	vxorps xmm3,xmm3,xmm3
+ dc21d8a:	vxorps xmm0,xmm0,xmm0
+ dc21d8e:	vxorps xmm1,xmm1,xmm1
+ dc21d92:	vxorps xmm2,xmm2,xmm2
+ dc21d96:	test   rsi,rsi
+ dc21d99:	jne    dc21ce7 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x1a7>
+ dc21d9f:	vmovaps zmm4,zmm3
+ dc21da5:	vaddps zmm0,zmm4,zmm0
+ dc21dab:	vaddps zmm1,zmm1,zmm2
+ dc21db1:	vaddps zmm0,zmm1,zmm0
+ dc21db7:	test   rcx,rcx
+ dc21dba:	je     dc21dd6 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x296>
+ dc21dbc:	mov    esi,eax
+ dc21dbe:	and    esi,0x7
+ dc21dc1:	cmp    ecx,0x8
+ dc21dc4:	jae    dc21de3 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x2a3>
+ dc21dc6:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c21c96]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc21dce:	xor    r10d,r10d
+ dc21dd1:	jmp    dc21ed4 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x394>
+ dc21dd6:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c21c86]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc21dde:	jmp    dc2202a <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x4ea>
+ dc21de3:	and    eax,0x8
+ dc21de6:	mov    r9,r8
+ dc21de9:	shl    r9,0x6
+ dc21ded:	lea    rcx,[rdi+r9*1]
+ dc21df1:	add    rcx,0x1c
+ dc21df5:	add    r9,rdx
+ dc21df8:	add    r9,0x1c
+ dc21dfc:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c21c60]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc21e04:	xor    r10d,r10d
+ dc21e07:	nop    WORD PTR [rax+rax*1+0x0]
+ dc21e10:	vmovss xmm2,DWORD PTR [rcx+r10*4-0x1c]
+ dc21e17:	vmovss xmm3,DWORD PTR [rcx+r10*4-0x18]
+ dc21e1e:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x1c]
+ dc21e25:	vmulss xmm2,xmm2,xmm2
+ dc21e29:	vaddss xmm1,xmm1,xmm2
+ dc21e2d:	vsubss xmm2,xmm3,DWORD PTR [r9+r10*4-0x18]
+ dc21e34:	vmulss xmm2,xmm2,xmm2
+ dc21e38:	vaddss xmm1,xmm1,xmm2
+ dc21e3c:	vmovss xmm2,DWORD PTR [rcx+r10*4-0x14]
+ dc21e43:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x14]
+ dc21e4a:	vmulss xmm2,xmm2,xmm2
+ dc21e4e:	vaddss xmm1,xmm1,xmm2
+ dc21e52:	vmovss xmm2,DWORD PTR [rcx+r10*4-0x10]
+ dc21e59:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x10]
+ dc21e60:	vmulss xmm2,xmm2,xmm2
+ dc21e64:	vmovss xmm3,DWORD PTR [rcx+r10*4-0xc]
+ dc21e6b:	vsubss xmm3,xmm3,DWORD PTR [r9+r10*4-0xc]
+ dc21e72:	vaddss xmm1,xmm1,xmm2
+ dc21e76:	vmulss xmm2,xmm3,xmm3
+ dc21e7a:	vaddss xmm1,xmm1,xmm2
+ dc21e7e:	vmovss xmm2,DWORD PTR [rcx+r10*4-0x8]
+ dc21e85:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x8]
+ dc21e8c:	vmulss xmm2,xmm2,xmm2
+ dc21e90:	vaddss xmm1,xmm1,xmm2
+ dc21e94:	vmovss xmm2,DWORD PTR [rcx+r10*4-0x4]
+ dc21e9b:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x4]
+ dc21ea2:	vmulss xmm2,xmm2,xmm2
+ dc21ea6:	vaddss xmm1,xmm1,xmm2
+ dc21eaa:	vmovss xmm2,DWORD PTR [rcx+r10*4]
+ dc21eb0:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4]
+ dc21eb6:	add    r10,0x8
+ dc21eba:	vmulss xmm2,xmm2,xmm2
+ dc21ebe:	vaddss xmm1,xmm1,xmm2
+ dc21ec2:	cmp    rax,r10
+ dc21ec5:	jne    dc21e10 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x2d0>
+ dc21ecb:	test   rsi,rsi
+ dc21ece:	je     dc2202a <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x4ea>
+ dc21ed4:	shl    r8,0x6
+ dc21ed8:	lea    rax,[r8+r10*4]
+ dc21edc:	add    rdx,rax
+ dc21edf:	add    rdi,rax
+ dc21ee2:	xor    eax,eax
+ dc21ee4:	data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+ dc21ef0:	vmovss xmm2,DWORD PTR [rdi+rax*4]
+ dc21ef5:	vsubss xmm2,xmm2,DWORD PTR [rdx+rax*4]
+ dc21efa:	vmulss xmm2,xmm2,xmm2
+ dc21efe:	vaddss xmm1,xmm1,xmm2
+ dc21f02:	inc    rax
+ dc21f05:	cmp    rsi,rax
+ dc21f08:	jne    dc21ef0 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x3b0>
+ dc21f0a:	jmp    dc2202a <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x4ea>
+ dc21f0f:	movabs rsi,0x1ffffffffffffff8
+ dc21f19:	and    r8,rsi
+ dc21f1c:	lea    rsi,[rdi+rax*1]
+ dc21f20:	add    rsi,0x1c
+ dc21f24:	lea    r9,[rdx+rax*1]
+ dc21f28:	add    r9,0x1c
+ dc21f2c:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c21b30]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc21f34:	xor    r10d,r10d
+ dc21f37:	nop    WORD PTR [rax+rax*1+0x0]
+ dc21f40:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x1c]
+ dc21f47:	vmovss xmm3,DWORD PTR [rsi+r10*4-0x18]
+ dc21f4e:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x1c]
+ dc21f55:	vmulss xmm2,xmm2,xmm2
+ dc21f59:	vaddss xmm1,xmm1,xmm2
+ dc21f5d:	vsubss xmm2,xmm3,DWORD PTR [r9+r10*4-0x18]
+ dc21f64:	vmulss xmm2,xmm2,xmm2
+ dc21f68:	vaddss xmm1,xmm1,xmm2
+ dc21f6c:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x14]
+ dc21f73:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x14]
+ dc21f7a:	vmulss xmm2,xmm2,xmm2
+ dc21f7e:	vaddss xmm1,xmm1,xmm2
+ dc21f82:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x10]
+ dc21f89:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x10]
+ dc21f90:	vmulss xmm2,xmm2,xmm2
+ dc21f94:	vmovss xmm3,DWORD PTR [rsi+r10*4-0xc]
+ dc21f9b:	vsubss xmm3,xmm3,DWORD PTR [r9+r10*4-0xc]
+ dc21fa2:	vaddss xmm1,xmm1,xmm2
+ dc21fa6:	vmulss xmm2,xmm3,xmm3
+ dc21faa:	vaddss xmm1,xmm1,xmm2
+ dc21fae:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x8]
+ dc21fb5:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x8]
+ dc21fbc:	vmulss xmm2,xmm2,xmm2
+ dc21fc0:	vaddss xmm1,xmm1,xmm2
+ dc21fc4:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x4]
+ dc21fcb:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x4]
+ dc21fd2:	vmulss xmm2,xmm2,xmm2
+ dc21fd6:	vaddss xmm1,xmm1,xmm2
+ dc21fda:	vmovss xmm2,DWORD PTR [rsi+r10*4]
+ dc21fe0:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4]
+ dc21fe6:	add    r10,0x8
+ dc21fea:	vmulss xmm2,xmm2,xmm2
+ dc21fee:	vaddss xmm1,xmm1,xmm2
+ dc21ff2:	cmp    r8,r10
+ dc21ff5:	jne    dc21f40 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x400>
+ dc21ffb:	test   rcx,rcx
+ dc21ffe:	je     dc2202a <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x4ea>
+ dc22000:	lea    rax,[rax+r10*4]
+ dc22004:	add    rdx,rax
+ dc22007:	add    rdi,rax
+ dc2200a:	xor    eax,eax
+ dc2200c:	nop    DWORD PTR [rax+0x0]
+ dc22010:	vmovss xmm2,DWORD PTR [rdi+rax*4]
+ dc22015:	vsubss xmm2,xmm2,DWORD PTR [rdx+rax*4]
+ dc2201a:	vmulss xmm2,xmm2,xmm2
+ dc2201e:	vaddss xmm1,xmm1,xmm2
+ dc22022:	inc    rax
+ dc22025:	cmp    rcx,rax
+ dc22028:	jne    dc22010 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x4d0>
+ dc2202a:	vextractf64x4 ymm2,zmm0,0x1
+ dc22031:	vaddps ymm0,ymm0,ymm2
+ dc22035:	vextractf128 xmm2,ymm0,0x1
+ dc2203b:	vaddps xmm0,xmm0,xmm2
+ dc2203f:	vshufpd xmm2,xmm0,xmm0,0x1
+ dc22044:	vaddps xmm0,xmm0,xmm2
+ dc22048:	vmovshdup xmm2,xmm0
+ dc2204c:	vaddss xmm0,xmm0,xmm2
+ dc22050:	vaddss xmm0,xmm0,xmm1
+ dc22054:	pop    rax
+ dc22055:	vzeroupper 
+ dc22058:	ret    
+ dc22059:	vmovups zmm1,ZMMWORD PTR [r10+0xc0]
+ dc22060:	vsubps zmm4,zmm1,ZMMWORD PTR [r9+0xc0]
+ dc22067:	vfmadd213ps zmm4,zmm4,zmm3
+ dc2206d:	cmp    esi,0x5
+ dc22070:	jb     dc22096 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x556>
+ dc22072:	vmovups zmm1,ZMMWORD PTR [r10+0x100]
+ dc22079:	vsubps zmm2,zmm1,ZMMWORD PTR [r9+0x100]
+ dc22080:	vfmadd213ps zmm2,zmm2,zmm5
+ dc22086:	cmp    esi,0x5
+ dc22089:	jne    dc220a7 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x567>
+ dc2208b:	vmovaps zmm1,zmm6
+ dc22091:	jmp    dc21da5 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x265>
+ dc22096:	vmovaps zmm1,zmm6
+ dc2209c:	vmovaps zmm2,zmm5
+ dc220a2:	jmp    dc21da5 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x265>
+ dc220a7:	vmovups zmm1,ZMMWORD PTR [r10+0x140]
+ dc220ae:	vsubps zmm1,zmm1,ZMMWORD PTR [r9+0x140]
+ dc220b5:	vfmadd213ps zmm1,zmm1,zmm6
+ dc220bb:	cmp    esi,0x7
+ dc220be:	jne    dc21da5 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x265>
+ dc220c4:	vmovups zmm3,ZMMWORD PTR [r10+0x180]
+ dc220cb:	vsubps zmm3,zmm3,ZMMWORD PTR [r9+0x180]
+ dc220d2:	vfmadd231ps zmm0,zmm3,zmm3
+ dc220d8:	jmp    dc21da5 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a4u8+0x265>
+ dc220dd:	lea    r8,[rip+0x14fe794]        # f120878 <anon.8f39019a7ab5a1f1da1de76780972dc3.32.llvm.12652696100524435758+0xc8>
+ dc220e4:	mov    rdi,rax
+ dc220e7:	mov    rsi,rcx
+ dc220ea:	mov    rdx,rcx
+ dc220ed:	mov    rcx,r8
+ dc220f0:	vzeroupper 
+ dc220f3:	call   QWORD PTR [rip+0x15abe47]        # f1cdf40 <_DYNAMIC+0x2b8>
+
+
+driver:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000dc22100 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8>:
+ dc22100:	push   rax
+ dc22101:	cmp    rcx,rsi
+ dc22104:	mov    rax,rsi
+ dc22107:	cmovb  rax,rcx
+ dc2210b:	mov    r8,rax
+ dc2210e:	shr    r8,0x4
+ dc22112:	cmp    rax,0x40
+ dc22116:	jae    dc221a8 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0xa8>
+ dc2211c:	and    eax,0x30
+ dc2211f:	test   r8,r8
+ dc22122:	je     dc22301 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x201>
+ dc22128:	shl    r8,0x6
+ dc2212c:	vxorps xmm0,xmm0,xmm0
+ dc22130:	xor    r9d,r9d
+ dc22133:	data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+ dc22140:	vmovups zmm1,ZMMWORD PTR [rdi+r9*1]
+ dc22147:	vsubps zmm1,zmm1,ZMMWORD PTR [rdx+r9*1]
+ dc2214e:	vfmadd231ps zmm0,zmm1,zmm1
+ dc22154:	add    r9,0x40
+ dc22158:	cmp    r8,r9
+ dc2215b:	jne    dc22140 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x40>
+ dc2215d:	mov    r8,rsi
+ dc22160:	sub    r8,rax
+ dc22163:	jb     dc22311 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x211>
+ dc22169:	mov    rsi,rcx
+ dc2216c:	sub    rsi,rax
+ dc2216f:	jb     dc22717 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x617>
+ dc22175:	cmp    rsi,r8
+ dc22178:	cmovb  r8,rsi
+ dc2217c:	test   r8,r8
+ dc2217f:	je     dc22540 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x440>
+ dc22185:	shl    eax,0x2
+ dc22188:	mov    ecx,r8d
+ dc2218b:	and    ecx,0x7
+ dc2218e:	cmp    r8,0x8
+ dc22192:	jae    dc223ba <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x2ba>
+ dc22198:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c218c4]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc221a0:	xor    r10d,r10d
+ dc221a3:	jmp    dc224b4 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x3b4>
+ dc221a8:	mov    ecx,eax
+ dc221aa:	and    ecx,0xf
+ dc221ad:	mov    esi,r8d
+ dc221b0:	and    esi,0x7
+ dc221b3:	mov    r9,rax
+ dc221b6:	shr    r9,0x7
+ dc221ba:	je     dc22327 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x227>
+ dc221c0:	shl    r9,0x9
+ dc221c4:	vxorps xmm0,xmm0,xmm0
+ dc221c8:	xor    r10d,r10d
+ dc221cb:	vxorps xmm1,xmm1,xmm1
+ dc221cf:	vxorps xmm3,xmm3,xmm3
+ dc221d3:	vxorps xmm2,xmm2,xmm2
+ dc221d7:	vxorps xmm4,xmm4,xmm4
+ dc221db:	vxorps xmm5,xmm5,xmm5
+ dc221df:	vxorps xmm8,xmm8,xmm8
+ dc221e4:	vxorps xmm9,xmm9,xmm9
+ dc221e9:	nop    DWORD PTR [rax+0x0]
+ dc221f0:	vmovups zmm6,ZMMWORD PTR [rdi+r10*1]
+ dc221f7:	vmovups zmm7,ZMMWORD PTR [rdi+r10*1+0x40]
+ dc221ff:	vmovups zmm10,ZMMWORD PTR [rdi+r10*1+0x80]
+ dc22207:	vmovups zmm11,ZMMWORD PTR [rdi+r10*1+0xc0]
+ dc2220f:	vsubps zmm6,zmm6,ZMMWORD PTR [rdx+r10*1]
+ dc22216:	vfmadd231ps zmm9,zmm6,zmm6
+ dc2221c:	vsubps zmm6,zmm7,ZMMWORD PTR [rdx+r10*1+0x40]
+ dc22224:	vfmadd231ps zmm8,zmm6,zmm6
+ dc2222a:	vsubps zmm6,zmm10,ZMMWORD PTR [rdx+r10*1+0x80]
+ dc22232:	vsubps zmm7,zmm11,ZMMWORD PTR [rdx+r10*1+0xc0]
+ dc2223a:	vfmadd231ps zmm5,zmm6,zmm6
+ dc22240:	vmovups zmm6,ZMMWORD PTR [rdi+r10*1+0x100]
+ dc22248:	vsubps zmm6,zmm6,ZMMWORD PTR [rdx+r10*1+0x100]
+ dc22250:	vfmadd231ps zmm4,zmm7,zmm7
+ dc22256:	vmovups zmm7,ZMMWORD PTR [rdi+r10*1+0x140]
+ dc2225e:	vsubps zmm7,zmm7,ZMMWORD PTR [rdx+r10*1+0x140]
+ dc22266:	vfmadd231ps zmm2,zmm6,zmm6
+ dc2226c:	vmovups zmm6,ZMMWORD PTR [rdi+r10*1+0x180]
+ dc22274:	vsubps zmm6,zmm6,ZMMWORD PTR [rdx+r10*1+0x180]
+ dc2227c:	vfmadd231ps zmm3,zmm7,zmm7
+ dc22282:	vmovups zmm7,ZMMWORD PTR [rdi+r10*1+0x1c0]
+ dc2228a:	vsubps zmm7,zmm7,ZMMWORD PTR [rdx+r10*1+0x1c0]
+ dc22292:	vfmadd231ps zmm1,zmm6,zmm6
+ dc22298:	vfmadd231ps zmm0,zmm7,zmm7
+ dc2229e:	add    r10,0x200
+ dc222a5:	cmp    r9,r10
+ dc222a8:	jne    dc221f0 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0xf0>
+ dc222ae:	test   rsi,rsi
+ dc222b1:	je     dc22352 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x252>
+ dc222b7:	movabs r9,0x1fffffffffffff8
+ dc222c1:	and    r9,r8
+ dc222c4:	shl    r9,0x6
+ dc222c8:	lea    r10,[rdi+r9*1]
+ dc222cc:	add    r9,rdx
+ dc222cf:	vmovups zmm6,ZMMWORD PTR [r10]
+ dc222d5:	vsubps zmm6,zmm6,ZMMWORD PTR [r9]
+ dc222db:	vfmadd213ps zmm6,zmm6,zmm9
+ dc222e1:	cmp    esi,0x1
+ dc222e4:	jne    dc2236f <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x26f>
+ dc222ea:	vmovaps zmm11,zmm3
+ dc222f0:	vmovaps zmm10,zmm4
+ dc222f6:	vmovaps zmm7,zmm8
+ dc222fc:	jmp    dc224eb <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x3eb>
+ dc22301:	vxorps xmm0,xmm0,xmm0
+ dc22305:	mov    r8,rsi
+ dc22308:	sub    r8,rax
+ dc2230b:	jae    dc22169 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x69>
+ dc22311:	lea    rcx,[rip+0x14fe548]        # f120860 <anon.8f39019a7ab5a1f1da1de76780972dc3.32.llvm.12652696100524435758+0xb0>
+ dc22318:	mov    rdi,rax
+ dc2231b:	mov    rdx,rsi
+ dc2231e:	vzeroupper 
+ dc22321:	call   QWORD PTR [rip+0x15abc19]        # f1cdf40 <_DYNAMIC+0x2b8>
+ dc22327:	vxorps xmm0,xmm0,xmm0
+ dc2232b:	vxorps xmm1,xmm1,xmm1
+ dc2232f:	vxorps xmm3,xmm3,xmm3
+ dc22333:	vxorps xmm2,xmm2,xmm2
+ dc22337:	vxorps xmm4,xmm4,xmm4
+ dc2233b:	vxorps xmm5,xmm5,xmm5
+ dc2233f:	vxorps xmm8,xmm8,xmm8
+ dc22344:	vxorps xmm9,xmm9,xmm9
+ dc22349:	test   rsi,rsi
+ dc2234c:	jne    dc222b7 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x1b7>
+ dc22352:	vmovaps zmm11,zmm3
+ dc22358:	vmovaps zmm10,zmm4
+ dc2235e:	vmovaps zmm7,zmm8
+ dc22364:	vmovaps zmm6,zmm9
+ dc2236a:	jmp    dc224eb <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x3eb>
+ dc2236f:	vmovups zmm7,ZMMWORD PTR [r10+0x40]
+ dc22376:	vsubps zmm7,zmm7,ZMMWORD PTR [r9+0x40]
+ dc2237d:	vfmadd213ps zmm7,zmm7,zmm8
+ dc22383:	cmp    esi,0x3
+ dc22386:	jb     dc224df <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x3df>
+ dc2238c:	vmovups zmm8,ZMMWORD PTR [r10+0x80]
+ dc22393:	vsubps zmm8,zmm8,ZMMWORD PTR [r9+0x80]
+ dc2239a:	vfmadd213ps zmm8,zmm8,zmm5
+ dc223a0:	cmp    esi,0x3
+ dc223a3:	jne    dc22699 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x599>
+ dc223a9:	vmovaps zmm11,zmm3
+ dc223af:	vmovaps zmm10,zmm4
+ dc223b5:	jmp    dc224f1 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x3f1>
+ dc223ba:	movabs rsi,0x1ffffffffffffff8
+ dc223c4:	and    r8,rsi
+ dc223c7:	lea    rsi,[rdi+rax*1]
+ dc223cb:	add    rsi,0x1c
+ dc223cf:	lea    r9,[rdx+rax*1]
+ dc223d3:	add    r9,0x1c
+ dc223d7:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c21685]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc223df:	xor    r10d,r10d
+ dc223e2:	data16 data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+ dc223f0:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x1c]
+ dc223f7:	vmovss xmm3,DWORD PTR [rsi+r10*4-0x18]
+ dc223fe:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x1c]
+ dc22405:	vmulss xmm2,xmm2,xmm2
+ dc22409:	vaddss xmm1,xmm1,xmm2
+ dc2240d:	vsubss xmm2,xmm3,DWORD PTR [r9+r10*4-0x18]
+ dc22414:	vmulss xmm2,xmm2,xmm2
+ dc22418:	vaddss xmm1,xmm1,xmm2
+ dc2241c:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x14]
+ dc22423:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x14]
+ dc2242a:	vmulss xmm2,xmm2,xmm2
+ dc2242e:	vaddss xmm1,xmm1,xmm2
+ dc22432:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x10]
+ dc22439:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x10]
+ dc22440:	vmulss xmm2,xmm2,xmm2
+ dc22444:	vmovss xmm3,DWORD PTR [rsi+r10*4-0xc]
+ dc2244b:	vsubss xmm3,xmm3,DWORD PTR [r9+r10*4-0xc]
+ dc22452:	vaddss xmm1,xmm1,xmm2
+ dc22456:	vmulss xmm2,xmm3,xmm3
+ dc2245a:	vaddss xmm1,xmm1,xmm2
+ dc2245e:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x8]
+ dc22465:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x8]
+ dc2246c:	vmulss xmm2,xmm2,xmm2
+ dc22470:	vaddss xmm1,xmm1,xmm2
+ dc22474:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x4]
+ dc2247b:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x4]
+ dc22482:	vmulss xmm2,xmm2,xmm2
+ dc22486:	vaddss xmm1,xmm1,xmm2
+ dc2248a:	vmovss xmm2,DWORD PTR [rsi+r10*4]
+ dc22490:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4]
+ dc22496:	add    r10,0x8
+ dc2249a:	vmulss xmm2,xmm2,xmm2
+ dc2249e:	vaddss xmm1,xmm1,xmm2
+ dc224a2:	cmp    r8,r10
+ dc224a5:	jne    dc223f0 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x2f0>
+ dc224ab:	test   rcx,rcx
+ dc224ae:	je     dc2266a <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x56a>
+ dc224b4:	lea    rax,[rax+r10*4]
+ dc224b8:	add    rdx,rax
+ dc224bb:	add    rdi,rax
+ dc224be:	xor    eax,eax
+ dc224c0:	vmovss xmm2,DWORD PTR [rdi+rax*4]
+ dc224c5:	vsubss xmm2,xmm2,DWORD PTR [rdx+rax*4]
+ dc224ca:	vmulss xmm2,xmm2,xmm2
+ dc224ce:	vaddss xmm1,xmm1,xmm2
+ dc224d2:	inc    rax
+ dc224d5:	cmp    rcx,rax
+ dc224d8:	jne    dc224c0 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x3c0>
+ dc224da:	jmp    dc2266a <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x56a>
+ dc224df:	vmovaps zmm11,zmm3
+ dc224e5:	vmovaps zmm10,zmm4
+ dc224eb:	vmovaps zmm8,zmm5
+ dc224f1:	vmovaps zmm4,zmm2
+ dc224f7:	vaddps zmm0,zmm0,zmm1
+ dc224fd:	vaddps zmm1,zmm11,zmm4
+ dc22503:	vaddps zmm0,zmm1,zmm0
+ dc22509:	vaddps zmm1,zmm10,zmm8
+ dc2250f:	vaddps zmm2,zmm7,zmm6
+ dc22515:	vaddps zmm1,zmm2,zmm1
+ dc2251b:	vaddps zmm0,zmm1,zmm0
+ dc22521:	test   rcx,rcx
+ dc22524:	je     dc22540 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x440>
+ dc22526:	mov    esi,eax
+ dc22528:	and    esi,0x7
+ dc2252b:	cmp    ecx,0x8
+ dc2252e:	jae    dc2254d <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x44d>
+ dc22530:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c2152c]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc22538:	xor    r10d,r10d
+ dc2253b:	jmp    dc22640 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x540>
+ dc22540:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c2151c]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc22548:	jmp    dc2266a <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x56a>
+ dc2254d:	and    eax,0x8
+ dc22550:	mov    r9,r8
+ dc22553:	shl    r9,0x6
+ dc22557:	lea    rcx,[rdi+r9*1]
+ dc2255b:	add    rcx,0x1c
+ dc2255f:	add    r9,rdx
+ dc22562:	add    r9,0x1c
+ dc22566:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c214f6]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc2256e:	xor    r10d,r10d
+ dc22571:	data16 data16 data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+ dc22580:	vmovss xmm2,DWORD PTR [rcx+r10*4-0x1c]
+ dc22587:	vmovss xmm3,DWORD PTR [rcx+r10*4-0x18]
+ dc2258e:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x1c]
+ dc22595:	vmulss xmm2,xmm2,xmm2
+ dc22599:	vaddss xmm1,xmm1,xmm2
+ dc2259d:	vsubss xmm2,xmm3,DWORD PTR [r9+r10*4-0x18]
+ dc225a4:	vmulss xmm2,xmm2,xmm2
+ dc225a8:	vaddss xmm1,xmm1,xmm2
+ dc225ac:	vmovss xmm2,DWORD PTR [rcx+r10*4-0x14]
+ dc225b3:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x14]
+ dc225ba:	vmulss xmm2,xmm2,xmm2
+ dc225be:	vaddss xmm1,xmm1,xmm2
+ dc225c2:	vmovss xmm2,DWORD PTR [rcx+r10*4-0x10]
+ dc225c9:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x10]
+ dc225d0:	vmulss xmm2,xmm2,xmm2
+ dc225d4:	vmovss xmm3,DWORD PTR [rcx+r10*4-0xc]
+ dc225db:	vsubss xmm3,xmm3,DWORD PTR [r9+r10*4-0xc]
+ dc225e2:	vaddss xmm1,xmm1,xmm2
+ dc225e6:	vmulss xmm2,xmm3,xmm3
+ dc225ea:	vaddss xmm1,xmm1,xmm2
+ dc225ee:	vmovss xmm2,DWORD PTR [rcx+r10*4-0x8]
+ dc225f5:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x8]
+ dc225fc:	vmulss xmm2,xmm2,xmm2
+ dc22600:	vaddss xmm1,xmm1,xmm2
+ dc22604:	vmovss xmm2,DWORD PTR [rcx+r10*4-0x4]
+ dc2260b:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x4]
+ dc22612:	vmulss xmm2,xmm2,xmm2
+ dc22616:	vaddss xmm1,xmm1,xmm2
+ dc2261a:	vmovss xmm2,DWORD PTR [rcx+r10*4]
+ dc22620:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4]
+ dc22626:	add    r10,0x8
+ dc2262a:	vmulss xmm2,xmm2,xmm2
+ dc2262e:	vaddss xmm1,xmm1,xmm2
+ dc22632:	cmp    rax,r10
+ dc22635:	jne    dc22580 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x480>
+ dc2263b:	test   rsi,rsi
+ dc2263e:	je     dc2266a <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x56a>
+ dc22640:	shl    r8,0x6
+ dc22644:	lea    rax,[r8+r10*4]
+ dc22648:	add    rdx,rax
+ dc2264b:	add    rdi,rax
+ dc2264e:	xor    eax,eax
+ dc22650:	vmovss xmm2,DWORD PTR [rdi+rax*4]
+ dc22655:	vsubss xmm2,xmm2,DWORD PTR [rdx+rax*4]
+ dc2265a:	vmulss xmm2,xmm2,xmm2
+ dc2265e:	vaddss xmm1,xmm1,xmm2
+ dc22662:	inc    rax
+ dc22665:	cmp    rsi,rax
+ dc22668:	jne    dc22650 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x550>
+ dc2266a:	vextractf64x4 ymm2,zmm0,0x1
+ dc22671:	vaddps ymm0,ymm0,ymm2
+ dc22675:	vextractf128 xmm2,ymm0,0x1
+ dc2267b:	vaddps xmm0,xmm0,xmm2
+ dc2267f:	vshufpd xmm2,xmm0,xmm0,0x1
+ dc22684:	vaddps xmm0,xmm0,xmm2
+ dc22688:	vmovshdup xmm2,xmm0
+ dc2268c:	vaddss xmm0,xmm0,xmm2
+ dc22690:	vaddss xmm0,xmm0,xmm1
+ dc22694:	pop    rax
+ dc22695:	vzeroupper 
+ dc22698:	ret    
+ dc22699:	vmovups zmm5,ZMMWORD PTR [r10+0xc0]
+ dc226a0:	vsubps zmm10,zmm5,ZMMWORD PTR [r9+0xc0]
+ dc226a7:	vfmadd213ps zmm10,zmm10,zmm4
+ dc226ad:	cmp    esi,0x5
+ dc226b0:	jb     dc226d6 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x5d6>
+ dc226b2:	vmovups zmm4,ZMMWORD PTR [r10+0x100]
+ dc226b9:	vsubps zmm4,zmm4,ZMMWORD PTR [r9+0x100]
+ dc226c0:	vfmadd213ps zmm4,zmm4,zmm2
+ dc226c6:	cmp    esi,0x5
+ dc226c9:	jne    dc226e1 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x5e1>
+ dc226cb:	vmovaps zmm11,zmm3
+ dc226d1:	jmp    dc224f7 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x3f7>
+ dc226d6:	vmovaps zmm11,zmm3
+ dc226dc:	jmp    dc224f1 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x3f1>
+ dc226e1:	vmovups zmm2,ZMMWORD PTR [r10+0x140]
+ dc226e8:	vsubps zmm11,zmm2,ZMMWORD PTR [r9+0x140]
+ dc226ef:	vfmadd213ps zmm11,zmm11,zmm3
+ dc226f5:	cmp    esi,0x7
+ dc226f8:	jne    dc224f7 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x3f7>
+ dc226fe:	vmovups zmm2,ZMMWORD PTR [r10+0x180]
+ dc22705:	vsubps zmm2,zmm2,ZMMWORD PTR [r9+0x180]
+ dc2270c:	vfmadd231ps zmm1,zmm2,zmm2
+ dc22712:	jmp    dc224f7 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8618l2_f32_avx512_a8u8+0x3f7>
+ dc22717:	lea    r8,[rip+0x14fe15a]        # f120878 <anon.8f39019a7ab5a1f1da1de76780972dc3.32.llvm.12652696100524435758+0xc8>
+ dc2271e:	mov    rdi,rax
+ dc22721:	mov    rsi,rcx
+ dc22724:	mov    rdx,rcx
+ dc22727:	mov    rcx,r8
+ dc2272a:	vzeroupper 
+ dc2272d:	call   QWORD PTR [rip+0x15ab80d]        # f1cdf40 <_DYNAMIC+0x2b8>
+
+
+driver:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000dc32140 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8620l2_f32_avx2_fma_4acc.llvm.5544719081969295086>:
+ dc32140:	push   rbx
+ dc32141:	cmp    rcx,rsi
+ dc32144:	mov    rax,rsi
+ dc32147:	cmovb  rax,rcx
+ dc3214b:	mov    r8,rax
+ dc3214e:	shr    r8,0x3
+ dc32152:	cmp    rax,0x20
+ dc32156:	jae    dc321d5 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8620l2_f32_avx2_fma_4acc.llvm.5544719081969295086+0x95>
+ dc32158:	and    eax,0x18
+ dc3215b:	test   r8,r8
+ dc3215e:	je     dc32488 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8620l2_f32_avx2_fma_4acc.llvm.5544719081969295086+0x348>
+ dc32164:	shl    r8,0x5
+ dc32168:	vxorps xmm0,xmm0,xmm0
+ dc3216c:	xor    r9d,r9d
+ dc3216f:	nop
+ dc32170:	vmovups ymm1,YMMWORD PTR [rdi+r9*1]
+ dc32176:	vsubps ymm1,ymm1,YMMWORD PTR [rdx+r9*1]
+ dc3217c:	vfmadd231ps ymm0,ymm1,ymm1
+ dc32181:	add    r9,0x20
+ dc32185:	cmp    r8,r9
+ dc32188:	jne    dc32170 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8620l2_f32_avx2_fma_4acc.llvm.5544719081969295086+0x30>
+ dc3218a:	mov    r8,rsi
+ dc3218d:	sub    r8,rax
+ dc32190:	jb     dc32498 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8620l2_f32_avx2_fma_4acc.llvm.5544719081969295086+0x358>
+ dc32196:	mov    rsi,rcx
+ dc32199:	sub    rsi,rax
+ dc3219c:	jb     dc325ee <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8620l2_f32_avx2_fma_4acc.llvm.5544719081969295086+0x4ae>
+ dc321a2:	cmp    rsi,r8
+ dc321a5:	cmovb  r8,rsi
+ dc321a9:	test   r8,r8
+ dc321ac:	je     dc3247b <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8620l2_f32_avx2_fma_4acc.llvm.5544719081969295086+0x33b>
+ dc321b2:	shl    eax,0x2
+ dc321b5:	mov    ecx,r8d
+ dc321b8:	and    ecx,0x7
+ dc321bb:	cmp    r8,0x8
+ dc321bf:	jae    dc324ae <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8620l2_f32_avx2_fma_4acc.llvm.5544719081969295086+0x36e>
+ dc321c5:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c11897]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc321cd:	xor    r10d,r10d
+ dc321d0:	jmp    dc325a0 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8620l2_f32_avx2_fma_4acc.llvm.5544719081969295086+0x460>
+ dc321d5:	mov    ecx,eax
+ dc321d7:	and    ecx,0x7
+ dc321da:	mov    esi,r8d
+ dc321dd:	and    esi,0x3
+ dc321e0:	mov    r10,rax
+ dc321e3:	shr    r10,0x5
+ dc321e7:	cmp    r10,0x1
+ dc321eb:	jne    dc32205 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8620l2_f32_avx2_fma_4acc.llvm.5544719081969295086+0xc5>
+ dc321ed:	vxorps xmm0,xmm0,xmm0
+ dc321f1:	xor    r9d,r9d
+ dc321f4:	vxorps xmm3,xmm3,xmm3
+ dc321f8:	vxorps xmm1,xmm1,xmm1
+ dc321fc:	vxorps xmm2,xmm2,xmm2
+ dc32200:	jmp    dc322e2 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8620l2_f32_avx2_fma_4acc.llvm.5544719081969295086+0x1a2>
+ dc32205:	movabs r11,0xfffffffffffffe
+ dc3220f:	and    r11,r10
+ dc32212:	vxorps xmm0,xmm0,xmm0
+ dc32216:	mov    ebx,0xe0
+ dc3221b:	xor    r9d,r9d
+ dc3221e:	vxorps xmm3,xmm3,xmm3
+ dc32222:	vxorps xmm1,xmm1,xmm1
+ dc32226:	vxorps xmm2,xmm2,xmm2
+ dc3222a:	nop    WORD PTR [rax+rax*1+0x0]
+ dc32230:	vmovups ymm4,YMMWORD PTR [rdi+rbx*1-0xe0]
+ dc32239:	vmovups ymm5,YMMWORD PTR [rdi+rbx*1-0xc0]
+ dc32242:	vmovups ymm6,YMMWORD PTR [rdi+rbx*1-0xa0]
+ dc3224b:	vmovups ymm7,YMMWORD PTR [rdi+rbx*1-0x80]
+ dc32251:	vsubps ymm4,ymm4,YMMWORD PTR [rdx+rbx*1-0xe0]
+ dc3225a:	vfmadd213ps ymm4,ymm4,ymm2
+ dc3225f:	vsubps ymm5,ymm5,YMMWORD PTR [rdx+rbx*1-0xc0]
+ dc32268:	vsubps ymm6,ymm6,YMMWORD PTR [rdx+rbx*1-0xa0]
+ dc32271:	vfmadd213ps ymm5,ymm5,ymm1
+ dc32276:	vfmadd213ps ymm6,ymm6,ymm3
+ dc3227b:	vsubps ymm7,ymm7,YMMWORD PTR [rdx+rbx*1-0x80]
+ dc32281:	vfmadd213ps ymm7,ymm7,ymm0
+ dc32286:	vmovups ymm0,YMMWORD PTR [rdi+rbx*1-0x60]
+ dc3228c:	vsubps ymm2,ymm0,YMMWORD PTR [rdx+rbx*1-0x60]
+ dc32292:	vfmadd213ps ymm2,ymm2,ymm4
+ dc32297:	vmovups ymm0,YMMWORD PTR [rdi+rbx*1-0x40]
+ dc3229d:	vsubps ymm1,ymm0,YMMWORD PTR [rdx+rbx*1-0x40]
+ dc322a3:	vfmadd213ps ymm1,ymm1,ymm5
+ dc322a8:	vmovups ymm0,YMMWORD PTR [rdi+rbx*1-0x20]
+ dc322ae:	vsubps ymm3,ymm0,YMMWORD PTR [rdx+rbx*1-0x20]
+ dc322b4:	vfmadd213ps ymm3,ymm3,ymm6
+ dc322b9:	vmovups ymm0,YMMWORD PTR [rdi+rbx*1]
+ dc322be:	vsubps ymm0,ymm0,YMMWORD PTR [rdx+rbx*1]
+ dc322c3:	vfmadd213ps ymm0,ymm0,ymm7
+ dc322c8:	add    r9,0x2
+ dc322cc:	add    rbx,0x100
+ dc322d3:	cmp    r11,r9
+ dc322d6:	jne    dc32230 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8620l2_f32_avx2_fma_4acc.llvm.5544719081969295086+0xf0>
+ dc322dc:	test   r10b,0x1
+ dc322e0:	je     dc32340 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8620l2_f32_avx2_fma_4acc.llvm.5544719081969295086+0x200>
+ dc322e2:	vmovaps ymm4,ymm2
+ dc322e6:	vmovaps ymm5,ymm1
+ dc322ea:	vmovaps ymm6,ymm3
+ dc322ee:	vmovaps ymm7,ymm0
+ dc322f2:	shl    r9,0x7
+ dc322f6:	vmovups ymm0,YMMWORD PTR [rdi+r9*1]
+ dc322fc:	vmovups ymm1,YMMWORD PTR [rdi+r9*1+0x20]
+ dc32303:	vmovups ymm3,YMMWORD PTR [rdi+r9*1+0x40]
+ dc3230a:	vmovups ymm8,YMMWORD PTR [rdi+r9*1+0x60]
+ dc32311:	vsubps ymm2,ymm0,YMMWORD PTR [rdx+r9*1]
+ dc32317:	vsubps ymm1,ymm1,YMMWORD PTR [rdx+r9*1+0x20]
+ dc3231e:	vfmadd213ps ymm2,ymm2,ymm4
+ dc32323:	vfmadd213ps ymm1,ymm1,ymm5
+ dc32328:	vsubps ymm3,ymm3,YMMWORD PTR [rdx+r9*1+0x40]
+ dc3232f:	vfmadd213ps ymm3,ymm3,ymm6
+ dc32334:	vsubps ymm0,ymm8,YMMWORD PTR [rdx+r9*1+0x60]
+ dc3233b:	vfmadd213ps ymm0,ymm0,ymm7
+ dc32340:	vaddps ymm0,ymm3,ymm0
+ dc32344:	vaddps ymm1,ymm2,ymm1
+ dc32348:	vaddps ymm0,ymm1,ymm0
+ dc3234c:	test   rsi,rsi
+ dc3234f:	je     dc323a4 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8620l2_f32_avx2_fma_4acc.llvm.5544719081969295086+0x264>
+ dc32351:	movabs r9,0x3fffffffffffffc
+ dc3235b:	and    r8,r9
+ dc3235e:	shl    r8,0x5
+ dc32362:	lea    r9,[rdi+r8*1]
+ dc32366:	add    r8,rdx
+ dc32369:	vmovups ymm1,YMMWORD PTR [r9]
+ dc3236e:	vsubps ymm1,ymm1,YMMWORD PTR [r8]
+ dc32373:	vfmadd231ps ymm0,ymm1,ymm1
+ dc32378:	cmp    esi,0x1
+ dc3237b:	je     dc323a4 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8620l2_f32_avx2_fma_4acc.llvm.5544719081969295086+0x264>
+ dc3237d:	vmovups ymm1,YMMWORD PTR [r9+0x20]
+ dc32383:	vsubps ymm1,ymm1,YMMWORD PTR [r8+0x20]
+ dc32389:	vfmadd231ps ymm0,ymm1,ymm1
+ dc3238e:	cmp    esi,0x2
+ dc32391:	je     dc323a4 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8620l2_f32_avx2_fma_4acc.llvm.5544719081969295086+0x264>
+ dc32393:	vmovups ymm1,YMMWORD PTR [r9+0x40]
+ dc32399:	vsubps ymm1,ymm1,YMMWORD PTR [r8+0x40]
+ dc3239f:	vfmadd231ps ymm0,ymm1,ymm1
+ dc323a4:	test   rcx,rcx
+ dc323a7:	je     dc3247b <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8620l2_f32_avx2_fma_4acc.llvm.5544719081969295086+0x33b>
+ dc323ad:	movabs rsi,0x1ffffffffffffff8
+ dc323b7:	and    rax,rsi
+ dc323ba:	vmovss xmm1,DWORD PTR [rdi+rax*4]
+ dc323bf:	vsubss xmm1,xmm1,DWORD PTR [rdx+rax*4]
+ dc323c4:	vmulss xmm1,xmm1,xmm1
+ dc323c8:	cmp    ecx,0x1
+ dc323cb:	je     dc325ca <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8620l2_f32_avx2_fma_4acc.llvm.5544719081969295086+0x48a>
+ dc323d1:	vmovss xmm2,DWORD PTR [rdi+rax*4+0x4]
+ dc323d7:	vsubss xmm2,xmm2,DWORD PTR [rdx+rax*4+0x4]
+ dc323dd:	vmulss xmm2,xmm2,xmm2
+ dc323e1:	vaddss xmm1,xmm1,xmm2
+ dc323e5:	cmp    ecx,0x2
+ dc323e8:	je     dc325ca <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8620l2_f32_avx2_fma_4acc.llvm.5544719081969295086+0x48a>
+ dc323ee:	vmovss xmm2,DWORD PTR [rdi+rax*4+0x8]
+ dc323f4:	vsubss xmm2,xmm2,DWORD PTR [rdx+rax*4+0x8]
+ dc323fa:	vmulss xmm2,xmm2,xmm2
+ dc323fe:	vaddss xmm1,xmm1,xmm2
+ dc32402:	cmp    ecx,0x3
+ dc32405:	je     dc325ca <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8620l2_f32_avx2_fma_4acc.llvm.5544719081969295086+0x48a>
+ dc3240b:	vmovss xmm2,DWORD PTR [rdi+rax*4+0xc]
+ dc32411:	vsubss xmm2,xmm2,DWORD PTR [rdx+rax*4+0xc]
+ dc32417:	vmulss xmm2,xmm2,xmm2
+ dc3241b:	vaddss xmm1,xmm1,xmm2
+ dc3241f:	cmp    ecx,0x4
+ dc32422:	je     dc325ca <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8620l2_f32_avx2_fma_4acc.llvm.5544719081969295086+0x48a>
+ dc32428:	vmovss xmm2,DWORD PTR [rdi+rax*4+0x10]
+ dc3242e:	vsubss xmm2,xmm2,DWORD PTR [rdx+rax*4+0x10]
+ dc32434:	vmulss xmm2,xmm2,xmm2
+ dc32438:	vaddss xmm1,xmm1,xmm2
+ dc3243c:	cmp    ecx,0x5
+ dc3243f:	je     dc325ca <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8620l2_f32_avx2_fma_4acc.llvm.5544719081969295086+0x48a>
+ dc32445:	vmovss xmm2,DWORD PTR [rdi+rax*4+0x14]
+ dc3244b:	vsubss xmm2,xmm2,DWORD PTR [rdx+rax*4+0x14]
+ dc32451:	vmulss xmm2,xmm2,xmm2
+ dc32455:	vaddss xmm1,xmm1,xmm2
+ dc32459:	cmp    ecx,0x6
+ dc3245c:	je     dc325ca <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8620l2_f32_avx2_fma_4acc.llvm.5544719081969295086+0x48a>
+ dc32462:	vmovss xmm2,DWORD PTR [rdi+rax*4+0x18]
+ dc32468:	vsubss xmm2,xmm2,DWORD PTR [rdx+rax*4+0x18]
+ dc3246e:	vmulss xmm2,xmm2,xmm2
+ dc32472:	vaddss xmm1,xmm1,xmm2
+ dc32476:	jmp    dc325ca <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8620l2_f32_avx2_fma_4acc.llvm.5544719081969295086+0x48a>
+ dc3247b:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c115e1]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc32483:	jmp    dc325ca <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8620l2_f32_avx2_fma_4acc.llvm.5544719081969295086+0x48a>
+ dc32488:	vxorps xmm0,xmm0,xmm0
+ dc3248c:	mov    r8,rsi
+ dc3248f:	sub    r8,rax
+ dc32492:	jae    dc32196 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8620l2_f32_avx2_fma_4acc.llvm.5544719081969295086+0x56>
+ dc32498:	lea    rcx,[rip+0x14ef199]        # f121638 <anon.729bde9a8a90d70c5a13f7e1e5563a8e.130.llvm.5544719081969295086+0xe0>
+ dc3249f:	mov    rdi,rax
+ dc324a2:	mov    rdx,rsi
+ dc324a5:	vzeroupper 
+ dc324a8:	call   QWORD PTR [rip+0x159ba92]        # f1cdf40 <_DYNAMIC+0x2b8>
+ dc324ae:	movabs rsi,0x1ffffffffffffff8
+ dc324b8:	and    r8,rsi
+ dc324bb:	lea    rsi,[rdi+rax*1]
+ dc324bf:	add    rsi,0x1c
+ dc324c3:	lea    r9,[rdx+rax*1]
+ dc324c7:	add    r9,0x1c
+ dc324cb:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c11591]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc324d3:	xor    r10d,r10d
+ dc324d6:	cs nop WORD PTR [rax+rax*1+0x0]
+ dc324e0:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x1c]
+ dc324e7:	vmovss xmm3,DWORD PTR [rsi+r10*4-0x18]
+ dc324ee:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x1c]
+ dc324f5:	vmulss xmm2,xmm2,xmm2
+ dc324f9:	vaddss xmm1,xmm1,xmm2
+ dc324fd:	vsubss xmm2,xmm3,DWORD PTR [r9+r10*4-0x18]
+ dc32504:	vmulss xmm2,xmm2,xmm2
+ dc32508:	vaddss xmm1,xmm1,xmm2
+ dc3250c:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x14]
+ dc32513:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x14]
+ dc3251a:	vmulss xmm2,xmm2,xmm2
+ dc3251e:	vaddss xmm1,xmm1,xmm2
+ dc32522:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x10]
+ dc32529:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x10]
+ dc32530:	vmulss xmm2,xmm2,xmm2
+ dc32534:	vmovss xmm3,DWORD PTR [rsi+r10*4-0xc]
+ dc3253b:	vsubss xmm3,xmm3,DWORD PTR [r9+r10*4-0xc]
+ dc32542:	vaddss xmm1,xmm1,xmm2
+ dc32546:	vmulss xmm2,xmm3,xmm3
+ dc3254a:	vaddss xmm1,xmm1,xmm2
+ dc3254e:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x8]
+ dc32555:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x8]
+ dc3255c:	vmulss xmm2,xmm2,xmm2
+ dc32560:	vaddss xmm1,xmm1,xmm2
+ dc32564:	vmovss xmm2,DWORD PTR [rsi+r10*4-0x4]
+ dc3256b:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4-0x4]
+ dc32572:	vmulss xmm2,xmm2,xmm2
+ dc32576:	vaddss xmm1,xmm1,xmm2
+ dc3257a:	vmovss xmm2,DWORD PTR [rsi+r10*4]
+ dc32580:	vsubss xmm2,xmm2,DWORD PTR [r9+r10*4]
+ dc32586:	add    r10,0x8
+ dc3258a:	vmulss xmm2,xmm2,xmm2
+ dc3258e:	vaddss xmm1,xmm1,xmm2
+ dc32592:	cmp    r8,r10
+ dc32595:	jne    dc324e0 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8620l2_f32_avx2_fma_4acc.llvm.5544719081969295086+0x3a0>
+ dc3259b:	test   rcx,rcx
+ dc3259e:	je     dc325ca <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8620l2_f32_avx2_fma_4acc.llvm.5544719081969295086+0x48a>
+ dc325a0:	lea    rax,[rax+r10*4]
+ dc325a4:	add    rdx,rax
+ dc325a7:	add    rdi,rax
+ dc325aa:	xor    eax,eax
+ dc325ac:	nop    DWORD PTR [rax+0x0]
+ dc325b0:	vmovss xmm2,DWORD PTR [rdi+rax*4]
+ dc325b5:	vsubss xmm2,xmm2,DWORD PTR [rdx+rax*4]
+ dc325ba:	vmulss xmm2,xmm2,xmm2
+ dc325be:	vaddss xmm1,xmm1,xmm2
+ dc325c2:	inc    rax
+ dc325c5:	cmp    rcx,rax
+ dc325c8:	jne    dc325b0 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance2l23x8620l2_f32_avx2_fma_4acc.llvm.5544719081969295086+0x470>
+ dc325ca:	vextractf128 xmm2,ymm0,0x1
+ dc325d0:	vaddps xmm0,xmm0,xmm2
+ dc325d4:	vshufpd xmm2,xmm0,xmm0,0x1
+ dc325d9:	vaddps xmm0,xmm0,xmm2
+ dc325dd:	vmovshdup xmm2,xmm0
+ dc325e1:	vaddss xmm0,xmm0,xmm2
+ dc325e5:	vaddss xmm0,xmm1,xmm0
+ dc325e9:	pop    rbx
+ dc325ea:	vzeroupper 
+ dc325ed:	ret    
+ dc325ee:	lea    r8,[rip+0x14ef05b]        # f121650 <anon.729bde9a8a90d70c5a13f7e1e5563a8e.130.llvm.5544719081969295086+0xf8>
+ dc325f5:	mov    rdi,rax
+ dc325f8:	mov    rsi,rcx
+ dc325fb:	mov    rdx,rcx
+ dc325fe:	mov    rcx,r8
+ dc32601:	vzeroupper 
+ dc32604:	call   QWORD PTR [rip+0x159b936]        # f1cdf40 <_DYNAMIC+0x2b8>
+
+
+driver:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000dc273a0 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance7norm_l23x8618norm_l2_f32_avx512.llvm.12652696100524435758>:
+ dc273a0:	mov    rax,rsi
+ dc273a3:	shr    rax,0x4
+ dc273a7:	je     dc273c0 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance7norm_l23x8618norm_l2_f32_avx512.llvm.12652696100524435758+0x20>
+ dc273a9:	and    eax,0x7
+ dc273ac:	cmp    rsi,0x80
+ dc273b3:	jae    dc273c9 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance7norm_l23x8618norm_l2_f32_avx512.llvm.12652696100524435758+0x29>
+ dc273b5:	vxorps xmm0,xmm0,xmm0
+ dc273b9:	xor    ecx,ecx
+ dc273bb:	jmp    dc2745d <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance7norm_l23x8618norm_l2_f32_avx512.llvm.12652696100524435758+0xbd>
+ dc273c0:	vxorps xmm0,xmm0,xmm0
+ dc273c4:	jmp    dc27486 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance7norm_l23x8618norm_l2_f32_avx512.llvm.12652696100524435758+0xe6>
+ dc273c9:	mov    rdx,rsi
+ dc273cc:	and    rdx,0xffffffffffffff80
+ dc273d0:	vxorps xmm0,xmm0,xmm0
+ dc273d4:	xor    ecx,ecx
+ dc273d6:	cs nop WORD PTR [rax+rax*1+0x0]
+ dc273e0:	vmovups zmm1,ZMMWORD PTR [rdi+rcx*4]
+ dc273e7:	vmovups zmm2,ZMMWORD PTR [rdi+rcx*4+0x40]
+ dc273ef:	vmovups zmm3,ZMMWORD PTR [rdi+rcx*4+0x80]
+ dc273f7:	vmovups zmm4,ZMMWORD PTR [rdi+rcx*4+0xc0]
+ dc273ff:	vfmadd213ps zmm1,zmm1,zmm0
+ dc27405:	vfmadd231ps zmm1,zmm2,zmm2
+ dc2740b:	vfmadd231ps zmm1,zmm3,zmm3
+ dc27411:	vfmadd231ps zmm1,zmm4,zmm4
+ dc27417:	vmovups zmm0,ZMMWORD PTR [rdi+rcx*4+0x100]
+ dc2741f:	vfmadd213ps zmm0,zmm0,zmm1
+ dc27425:	vmovups zmm1,ZMMWORD PTR [rdi+rcx*4+0x140]
+ dc2742d:	vfmadd213ps zmm1,zmm1,zmm0
+ dc27433:	vmovups zmm2,ZMMWORD PTR [rdi+rcx*4+0x180]
+ dc2743b:	vfmadd213ps zmm2,zmm2,zmm1
+ dc27441:	vmovups zmm0,ZMMWORD PTR [rdi+rcx*4+0x1c0]
+ dc27449:	sub    rcx,0xffffffffffffff80
+ dc2744d:	vfmadd213ps zmm0,zmm0,zmm2
+ dc27453:	cmp    rdx,rcx
+ dc27456:	jne    dc273e0 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance7norm_l23x8618norm_l2_f32_avx512.llvm.12652696100524435758+0x40>
+ dc27458:	test   rax,rax
+ dc2745b:	je     dc27486 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance7norm_l23x8618norm_l2_f32_avx512.llvm.12652696100524435758+0xe6>
+ dc2745d:	lea    rcx,[rdi+rcx*4]
+ dc27461:	shl    eax,0x6
+ dc27464:	xor    edx,edx
+ dc27466:	cs nop WORD PTR [rax+rax*1+0x0]
+ dc27470:	vmovups zmm1,ZMMWORD PTR [rcx+rdx*1]
+ dc27477:	vfmadd231ps zmm0,zmm1,zmm1
+ dc2747d:	add    rdx,0x40
+ dc27481:	cmp    rax,rdx
+ dc27484:	jne    dc27470 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance7norm_l23x8618norm_l2_f32_avx512.llvm.12652696100524435758+0xd0>
+ dc27486:	lea    ecx,[rsi*4+0x0]
+ dc2748d:	and    ecx,0x3c
+ dc27490:	je     dc274b1 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance7norm_l23x8618norm_l2_f32_avx512.llvm.12652696100524435758+0x111>
+ dc27492:	mov    edx,ecx
+ dc27494:	shr    edx,0x2
+ dc27497:	mov    eax,edx
+ dc27499:	and    eax,0x7
+ dc2749c:	cmp    rcx,0x20
+ dc274a0:	jae    dc274be <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance7norm_l23x8618norm_l2_f32_avx512.llvm.12652696100524435758+0x11e>
+ dc274a2:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c1c5ba]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc274aa:	xor    ecx,ecx
+ dc274ac:	jmp    dc27565 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance7norm_l23x8618norm_l2_f32_avx512.llvm.12652696100524435758+0x1c5>
+ dc274b1:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c1c5ab]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc274b9:	jmp    dc27595 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance7norm_l23x8618norm_l2_f32_avx512.llvm.12652696100524435758+0x1f5>
+ dc274be:	and    edx,0xfffffff8
+ dc274c1:	mov    rcx,rsi
+ dc274c4:	and    rcx,0xfffffffffffffff0
+ dc274c8:	lea    r8,[rdi+rcx*4]
+ dc274cc:	add    r8,0x1c
+ dc274d0:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c1c58c]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc274d8:	xor    ecx,ecx
+ dc274da:	nop    WORD PTR [rax+rax*1+0x0]
+ dc274e0:	vmovss xmm2,DWORD PTR [r8+rcx*4-0x1c]
+ dc274e7:	vmovss xmm3,DWORD PTR [r8+rcx*4-0x18]
+ dc274ee:	vmulss xmm2,xmm2,xmm2
+ dc274f2:	vaddss xmm1,xmm1,xmm2
+ dc274f6:	vmulss xmm2,xmm3,xmm3
+ dc274fa:	vaddss xmm1,xmm1,xmm2
+ dc274fe:	vmovss xmm2,DWORD PTR [r8+rcx*4-0x14]
+ dc27505:	vmulss xmm2,xmm2,xmm2
+ dc27509:	vaddss xmm1,xmm1,xmm2
+ dc2750d:	vmovss xmm2,DWORD PTR [r8+rcx*4-0x10]
+ dc27514:	vmulss xmm2,xmm2,xmm2
+ dc27518:	vaddss xmm1,xmm1,xmm2
+ dc2751c:	vmovss xmm2,DWORD PTR [r8+rcx*4-0xc]
+ dc27523:	vmulss xmm2,xmm2,xmm2
+ dc27527:	vaddss xmm1,xmm1,xmm2
+ dc2752b:	vmovss xmm2,DWORD PTR [r8+rcx*4-0x8]
+ dc27532:	vmulss xmm2,xmm2,xmm2
+ dc27536:	vaddss xmm1,xmm1,xmm2
+ dc2753a:	vmovss xmm2,DWORD PTR [r8+rcx*4-0x4]
+ dc27541:	vmulss xmm2,xmm2,xmm2
+ dc27545:	vaddss xmm1,xmm1,xmm2
+ dc27549:	vmovss xmm2,DWORD PTR [r8+rcx*4]
+ dc2754f:	vmulss xmm2,xmm2,xmm2
+ dc27553:	vaddss xmm1,xmm1,xmm2
+ dc27557:	add    rcx,0x8
+ dc2755b:	cmp    rdx,rcx
+ dc2755e:	jne    dc274e0 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance7norm_l23x8618norm_l2_f32_avx512.llvm.12652696100524435758+0x140>
+ dc27560:	test   rax,rax
+ dc27563:	je     dc27595 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance7norm_l23x8618norm_l2_f32_avx512.llvm.12652696100524435758+0x1f5>
+ dc27565:	and    rsi,0xfffffffffffffff0
+ dc27569:	shl    rcx,0x2
+ dc2756d:	lea    rcx,[rcx+rsi*4]
+ dc27571:	add    rdi,rcx
+ dc27574:	xor    ecx,ecx
+ dc27576:	cs nop WORD PTR [rax+rax*1+0x0]
+ dc27580:	vmovss xmm2,DWORD PTR [rdi+rcx*4]
+ dc27585:	vmulss xmm2,xmm2,xmm2
+ dc27589:	vaddss xmm1,xmm1,xmm2
+ dc2758d:	inc    rcx
+ dc27590:	cmp    rax,rcx
+ dc27593:	jne    dc27580 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance7norm_l23x8618norm_l2_f32_avx512.llvm.12652696100524435758+0x1e0>
+ dc27595:	vextractf64x4 ymm2,zmm0,0x1
+ dc2759c:	vaddps ymm0,ymm0,ymm2
+ dc275a0:	vextractf128 xmm2,ymm0,0x1
+ dc275a6:	vaddps xmm0,xmm0,xmm2
+ dc275aa:	vshufpd xmm2,xmm0,xmm0,0x1
+ dc275af:	vaddps xmm0,xmm0,xmm2
+ dc275b3:	vmovshdup xmm2,xmm0
+ dc275b7:	vaddss xmm0,xmm0,xmm2
+ dc275bb:	vaddss xmm0,xmm0,xmm1
+ dc275bf:	vsqrtss xmm0,xmm0,xmm0
+ dc275c3:	vzeroupper 
+ dc275c6:	ret    
+
+
+driver:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000dc27730 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance7norm_l23x8619norm_l2_f32_avx_fma.llvm.12652696100524435758>:
+ dc27730:	mov    rax,rsi
+ dc27733:	shr    rax,0x3
+ dc27737:	je     dc2774d <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance7norm_l23x8619norm_l2_f32_avx_fma.llvm.12652696100524435758+0x1d>
+ dc27739:	and    eax,0x7
+ dc2773c:	cmp    rsi,0x40
+ dc27740:	jae    dc27756 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance7norm_l23x8619norm_l2_f32_avx_fma.llvm.12652696100524435758+0x26>
+ dc27742:	vxorps xmm0,xmm0,xmm0
+ dc27746:	xor    ecx,ecx
+ dc27748:	jmp    dc277e1 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance7norm_l23x8619norm_l2_f32_avx_fma.llvm.12652696100524435758+0xb1>
+ dc2774d:	vxorps xmm0,xmm0,xmm0
+ dc27751:	jmp    dc27803 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance7norm_l23x8619norm_l2_f32_avx_fma.llvm.12652696100524435758+0xd3>
+ dc27756:	mov    rdx,rsi
+ dc27759:	and    rdx,0xffffffffffffffc0
+ dc2775d:	vxorps xmm0,xmm0,xmm0
+ dc27761:	xor    ecx,ecx
+ dc27763:	data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+ dc27770:	vmovups ymm1,YMMWORD PTR [rdi+rcx*4]
+ dc27775:	vmovups ymm2,YMMWORD PTR [rdi+rcx*4+0x20]
+ dc2777b:	vmovups ymm3,YMMWORD PTR [rdi+rcx*4+0x40]
+ dc27781:	vmovups ymm4,YMMWORD PTR [rdi+rcx*4+0x60]
+ dc27787:	vfmadd213ps ymm1,ymm1,ymm0
+ dc2778c:	vfmadd231ps ymm1,ymm2,ymm2
+ dc27791:	vfmadd231ps ymm1,ymm3,ymm3
+ dc27796:	vfmadd231ps ymm1,ymm4,ymm4
+ dc2779b:	vmovups ymm0,YMMWORD PTR [rdi+rcx*4+0x80]
+ dc277a4:	vfmadd213ps ymm0,ymm0,ymm1
+ dc277a9:	vmovups ymm1,YMMWORD PTR [rdi+rcx*4+0xa0]
+ dc277b2:	vfmadd213ps ymm1,ymm1,ymm0
+ dc277b7:	vmovups ymm2,YMMWORD PTR [rdi+rcx*4+0xc0]
+ dc277c0:	vfmadd213ps ymm2,ymm2,ymm1
+ dc277c5:	vmovups ymm0,YMMWORD PTR [rdi+rcx*4+0xe0]
+ dc277ce:	add    rcx,0x40
+ dc277d2:	vfmadd213ps ymm0,ymm0,ymm2
+ dc277d7:	cmp    rdx,rcx
+ dc277da:	jne    dc27770 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance7norm_l23x8619norm_l2_f32_avx_fma.llvm.12652696100524435758+0x40>
+ dc277dc:	test   rax,rax
+ dc277df:	je     dc27803 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance7norm_l23x8619norm_l2_f32_avx_fma.llvm.12652696100524435758+0xd3>
+ dc277e1:	lea    rcx,[rdi+rcx*4]
+ dc277e5:	shl    eax,0x5
+ dc277e8:	xor    edx,edx
+ dc277ea:	nop    WORD PTR [rax+rax*1+0x0]
+ dc277f0:	vmovups ymm1,YMMWORD PTR [rcx+rdx*1]
+ dc277f5:	vfmadd231ps ymm0,ymm1,ymm1
+ dc277fa:	add    rdx,0x20
+ dc277fe:	cmp    rax,rdx
+ dc27801:	jne    dc277f0 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance7norm_l23x8619norm_l2_f32_avx_fma.llvm.12652696100524435758+0xc0>
+ dc27803:	lea    eax,[rsi*4+0x0]
+ dc2780a:	and    eax,0x1c
+ dc2780d:	je     dc27847 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance7norm_l23x8619norm_l2_f32_avx_fma.llvm.12652696100524435758+0x117>
+ dc2780f:	movabs rcx,0x1ffffffffffffff8
+ dc27819:	and    rsi,rcx
+ dc2781c:	lea    rcx,[rdi+rsi*4]
+ dc27820:	shr    eax,0x2
+ dc27823:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c1c239]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc2782b:	xor    edx,edx
+ dc2782d:	nop    DWORD PTR [rax]
+ dc27830:	vmovss xmm2,DWORD PTR [rcx+rdx*4]
+ dc27835:	vmulss xmm2,xmm2,xmm2
+ dc27839:	vaddss xmm1,xmm1,xmm2
+ dc2783d:	inc    rdx
+ dc27840:	cmp    rax,rdx
+ dc27843:	jne    dc27830 <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance7norm_l23x8619norm_l2_f32_avx_fma.llvm.12652696100524435758+0x100>
+ dc27845:	jmp    dc2784f <_RNvNtNtNtCs1VGxHdWf8Ub_12lance_linalg8distance7norm_l23x8619norm_l2_f32_avx_fma.llvm.12652696100524435758+0x11f>
+ dc27847:	vmovss xmm1,DWORD PTR [rip+0xfffffffff2c1c215]        # 843a64 <anon.aba45a99405a198ca0f99c3807a065a4.2426.llvm.984995788307822170+0x24>
+ dc2784f:	vextractf128 xmm2,ymm0,0x1
+ dc27855:	vaddps xmm0,xmm0,xmm2
+ dc27859:	vshufpd xmm2,xmm0,xmm0,0x1
+ dc2785e:	vaddps xmm0,xmm0,xmm2
+ dc27862:	vmovshdup xmm2,xmm0
+ dc27866:	vaddss xmm0,xmm0,xmm2
+ dc2786a:	vaddss xmm0,xmm0,xmm1
+ dc2786e:	vsqrtss xmm0,xmm0,xmm0
+ dc27872:	vzeroupper 
+ dc27875:	ret    

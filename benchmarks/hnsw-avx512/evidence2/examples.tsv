@@ -1,0 +1,9 @@
+dataset	parts	round	probes	k	concurrency	left_build	left_search	right_build	right_search	source_query	gained	lost	set_changed	shared_bits_changed
+sift1m	1024	0	16	10	1	avx2-baseline	baseline	avx2-a4u4	baseline	0	932085		1	0
+sift1m	1024	0	16	10	1	avx2-baseline	baseline	avx2-a4u4	baseline	19	258797		1	0
+sift1m	1024	0	16	10	1	avx2-baseline	baseline	avx2-a4u4	baseline	39		869342	1	0
+sift1m	1024	0	16	10	1	avx2-baseline	baseline	avx2-a4u4	baseline	58	383164	172684	1	0
+sift1m	1024	0	16	10	1	avx2-baseline	baseline	avx2-a4u4	baseline	117	150517,965307		1	0
+sift1m	1024	0	16	10	1	avx2-baseline	baseline	avx2-a4u4	baseline	136		511522	1	0
+sift1m	1024	0	16	10	1	avx2-baseline	baseline	avx2-a4u4	baseline	156	615031		1	0
+sift1m	1024	0	16	10	1	avx2-baseline	baseline	avx2-a4u4	baseline	195		919940	1	0
